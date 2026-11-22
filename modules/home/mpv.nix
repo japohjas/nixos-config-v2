@@ -33,6 +33,10 @@
       demuxer-max-back-bytes = "30MiB";   # Pienennetty 150MiB -> 30MiB
       # demuxer-readahead-secs = "10";      # Rajoitetaan välimuisti sekunneissa, estää kaatumiset kelatessa
 
+      # Tunnistaa automaattisesti 1080i- ja 576i-lähetykset ja muuntaa ne sulavaksi 
+      # 50 fps -kuvaksi (bob/motion-adaptive deinterlace) ilman sahalaitoja. 
+      # Jos kanava lähettää progressiivista kuvaa, lomituksenpoisto ei tee turhaa työtä.
+      deinterlace="auto";
 
       # Videon laatu ja laadukas skaalaus (Intel Iris Plus jaksaa pyörittää näitä helposti)
       scale = "spline36";           
