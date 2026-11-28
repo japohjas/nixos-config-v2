@@ -94,13 +94,15 @@
     "h /home/${username}/Lataukset/tvheadend-tallenteet - - - - +C"
   ];
 
- # 4. Luotettava laitesidonta (udev + systemd)
+ # 4. Luotettava laitesidonta (udev + systemd) - Dual-tuner-tuki
   services.udev.extraRules = ''
-    SUBSYSTEM=="dvb", KERNEL=="*frontend*", MODE="0666", TAG+="systemd", ENV{SYSTEMD_WANTS}+="podman-tvheadend.service"
+    SUBSYSTEM=="dvb", MODE="0666"
+    SUBSYSTEM=="dvb", KERNEL=="dvb0.frontend0", TAG+="systemd", ENV{SYSTEMD_WANTS}+="podman-tvheadend.service"
   '';
 
   systemd.services.podman-tvheadend = {
     restartIfChanged = false;
+    # Seuraa ensimmäistä frontendiä (dual-tikulla molemmat katoavat yhtä aikaa tikun irrotessa)
     bindsTo = [ "dev-dvb-adapter0-frontend0.device" ];
     after = [ "network-online.target" "dev-dvb-adapter0-frontend0.device" ];
     wants = [ "network-online.target" ];
