@@ -1,5 +1,5 @@
 {
-  description = "NixOS flake + home-manager + lanzaboote + nixos-hardware";
+  description = "NixOS flake + home-manager + nixos-hardware";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -63,7 +63,7 @@
             # ./modules/home/vivaldi.nix
             ./modules/home/gimp.nix
             ./modules/home/git.nix
-            ./modules/home/mpv.nix
+            ./modules/home/mpv-plasma.nix
             ./modules/home/vscode.nix
             ./modules/home/yt-dlp.nix
           ];
