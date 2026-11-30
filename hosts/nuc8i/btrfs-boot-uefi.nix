@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  btrfsOptions = [ "compress=zstd:1" "noatime" ];
+  btrfsOptions = [ "compress=zstd:1" "noatime" "discard=async" ];
 in
 {
   # Salli epävapaat paketit (esim. ajurit, koodekit, suljetut ohjelmat)
@@ -32,13 +32,23 @@ in
   # sudo rm -rf /boot/EFI/systemd /boot/EFI/Linux /boot/EFI/nixos
 
   boot.supportedFilesystems = [ "btrfs" ];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # USB- ja PCIe-virransäästön esto
+  boot.kernelParams = [
+    "usbcore.autosuspend=-1"
+    "pcie_aspm=off"
+  ];
 
   # Liitetään Btrfs-suorituskykyoptiot automaattisesti
   fileSystems."/".options = btrfsOptions;
   fileSystems."/home".options = btrfsOptions;
   fileSystems."/nix".options = btrfsOptions;
-  fileSystems."/var/log".options = btrfsOptions;
+  # fileSystems."/var/log".options = btrfsOptions;
+  fileSystems."/var/log" = {
+    options = btrfsOptions;
+    neededForBoot = true;
+  };
   fileSystems."/snapshots".options = btrfsOptions;
   fileSystems."/btr_pool".options = btrfsOptions;
 
@@ -70,10 +80,10 @@ in
   };
 
   # KDE PLASMA 6 TYÖPÖYTÄ JA KIRJAUTUMISRUUTU (SDDM)
-  services.xserver.enable = true;
-  services.displayManager.sddm.enable = true;
+  # services.xserver.enable = true;
+  # services.displayManager.sddm.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
+  # services.displayManager.sddm.wayland.enable = true;
   services.desktopManager.plasma6.enable = true;
 
   # ÄÄNET (PipeWire)
@@ -110,10 +120,11 @@ in
   # };
 
   # Järjestelmänlaajuiset ympäristömuuttujat Waylandille
+  # QT_QPA_PLATFORM = "wayland;xcb";
   environment.sessionVariables = {
     MOZ_ENABLE_WAYLAND = "1";
     NIXOS_OZONE_WL = "1";
     GDK_BACKEND = "wayland";
-    QT_QPA_PLATFORM = "wayland;xcb";
+    QT_QPA_PLATFORM = "wayland";
   };
 }
