@@ -11,7 +11,7 @@
       ../../modules/system/cosmic-desktop.nix
       ../../modules/system/zram-tmp.nix
       # ../../modules/system/intel-nuc8i5.nix  # nixos-hardware flake.nix
-      ../../modules/system/backup-ext4.nix
+      # ../../modules/system/backup-ext4.nix
       ../../modules/system/garbage-collection.nix
       ../../modules/system/pctv-firmware.nix
       ../../modules/system/fonts.nix
