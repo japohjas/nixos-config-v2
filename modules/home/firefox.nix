@@ -5,7 +5,7 @@
     
     # testaus: $ nix-shell -p intel-gpu-tools --run "sudo intel_gpu_top"
     
-    # Pakollinen polkumääritys Home Manager standalone -asennuksille unstable-haarassa
+    # Pakollinen polkumääritys Home Manager standalone -asennuksille unstable-haarassa (26.05)
     configPath = "${config.xdg.configHome}/mozilla/firefox";
     
     # Selainlaajennusten hallinta (Järjestelmätason pakotetut käytännöt)
@@ -15,12 +15,12 @@
         Value = true;
         Locked = true;
       };
-      ExtensionSettings = {
-        "uBlock0@raymondhill.net" = {
-          installation_mode = "force_installed";
-          install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-        };
-      };
+      # ExtensionSettings = {
+      #   "uBlock0@raymondhill.net" = {
+      #     installation_mode = "force_installed";
+      #     install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
+      #   };
+      # };
     };
 
     # Profiiliasetukset
@@ -50,7 +50,7 @@
         "media.rdd-process.enabled" = false;
         "media.ffvpx.enabled" = false;
         "media.navigator.mediadatadecoder_vpx_enabled" = true; 
-        "media.av1.enabled" = false; # Iris 655 ei tue AV1-rautapurkua
+        # "media.av1.enabled" = false; # Iris 655 ei tue AV1-rautapurkua
       };
     };
   };

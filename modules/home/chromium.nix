@@ -7,10 +7,10 @@
       enableWideVine = true;
     };
 
-    extensions = [
-      "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
-      "omkfmpieigblcllmkgbflkikinpkodlk" # enhanced-h264ify (Estä VAIN AV1)
-    ];
+    # extensions = [
+      # "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
+      # "omkfmpieigblcllmkgbflkikinpkodlk" # enhanced-h264ify (Estä VAIN AV1)
+    # ];
 
     commandLineArgs = [
       # Valitsee Waylandin automaattisesti sekä Plasmassa että COSMICissa
