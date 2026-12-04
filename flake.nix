@@ -2,11 +2,11 @@
   description = "NixOS flake + home-manager + nixos-hardware";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    # nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/master";
-      # url = "github:nix-community/home-manager/release-26.05";
+      # url = "github:nix-community/home-manager/master";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -21,7 +21,7 @@
         hostname,
         username,
         diskuuid ? "",
-        stateVersion ? "26.05",
+        stateVersion ? "26.11",
         hardwareModules ? [],
         homeModules
       }: nixpkgs.lib.nixosSystem {
@@ -49,17 +49,17 @@
     in
     {
       nixosConfigurations = {
-        nuc8i5 = mkHost {
-          hostname = "nuc8i5";
+        um790pro = mkHost {
+          hostname = "um790pro";
           username = "jari";
-          diskuuid = "b98a7ceb-2b22-42f5-8e0d-078810b7fee9"; # Varmuuskopiolevyn UUID
-          stateVersion = "25.11"; # Asennusajankohta / yhteensopivuusversio,
+          diskuuid = ""; # Varmuuskopiolevyn UUID
+          stateVersion = "26.11"; # Asennusajankohta / yhteensopivuusversio,
           hardwareModules = [
-            nixos-hardware.nixosModules.intel-nuc-8i7beh
+            nixos-hardware.nixosModules.minisforum-um790-pro
           ];
           homeModules = [
-            ./modules/home/chromium.nix
-            ./modules/home/firefox.nix
+            # ./modules/home/chromium.nix
+            # ./modules/home/firefox.nix
             # ./modules/home/vivaldi.nix
             ./modules/home/gimp.nix
             ./modules/home/git.nix
@@ -69,18 +69,18 @@
           ];
         };
 
-      nuc8i = mkHost {
-          hostname = "nuc8i";
+      nuc8i5 = mkHost {
+          hostname = "nuc8i5";
           username = "paivi";
           diskuuid = ""; # Varmuuskopiolevyn UUID
-          stateVersion = "26.05"; # Asennusajankohta / yhteensopivuusversio
+          stateVersion = "26.11"; # Asennusajankohta / yhteensopivuusversio
           hardwareModules = [
             nixos-hardware.nixosModules.intel-nuc-8i7beh
           ];
           homeModules = [
-            ./modules/home/chromium.nix
-            ./modules/home/firefox.nix
-            ./modules/home/vivaldi.nix
+            # ./modules/home/chromium.nix
+            # ./modules/home/firefox.nix
+            # ./modules/home/vivaldi.nix
             # ./modules/home/gimp.nix
             ./modules/home/git.nix
             ./modules/home/mpv-plasma.nix
