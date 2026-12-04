@@ -30,21 +30,6 @@
     "/btr_pool".options = [ "subvolid=5" "compress=zstd:1" "noatime" "discard=async" ];
   };
 
-  # Muistin- ja /tmp-hallinta (32 GiB RAM)
-  boot.tmp = {
-    useTmpfs = true;
-    tmpfsSize = "50%";
-  };
-
-  zramSwap = {
-    enable = true;
-    memoryPercent = 50;
-  };
-
-  boot.kernel.sysctl = {
-    "vm.swappiness" = 10;
-  };
-
   hardware.bluetooth.enable = true;
 
   nix.gc = {

@@ -12,6 +12,7 @@
       # ./backup.nix
       # ./btrbk-paikallinen.nix
       # ./btrbk-usb.nix
+      ../../modules/system/zram-tmp.nix
       ../../modules/system/pctv-firmware.nix
       ../../modules/btrfs/btrfs.nix
       ../../modules/btrfs/tvheadend-btrfs.nix
