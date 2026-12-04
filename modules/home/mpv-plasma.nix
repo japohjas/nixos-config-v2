@@ -1,7 +1,7 @@
 { config, pkgs, ... }: {
 
   # =========================================================================
-  # MPV CONFIGURATION (Kevyt & Optimoitu NUC8i5BEH + KDE Plasma 6 Wayland)
+  # MPV CONFIGURATION (Home Manager - NUC8i5BEH + KDE Plasma 6 Wayland)
   # =========================================================================
 
   programs.mpv = {
@@ -17,7 +17,7 @@
       vo = "gpu";
       gpu-context = "wayland";
       gpu-api = "opengl";
-      hwdec = "auto";
+      hwdec = "vaapi"; # Pakottaa suoran Intel VA-API -rautapurun
       ao = "pipewire";
 
       # Puskurointi ja RAM-suorituskyky (.ts- ja DVB-tallenteille)
@@ -28,7 +28,7 @@
       # Automaattinen lomituksenpoisto 1080i/576i DVB-lähetyksille
       deinterlace = "auto";
 
-      # Kevyet ja nopeat skaalaimet (ei kuormita KWinin rinnalla)
+      # Kevyet ja nopeat skaalaimet (vaihtoehtona: scale = "spline36")
       scale = "bilinear";
       cscale = "bilinear";
       dscale = "bilinear";
