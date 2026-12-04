@@ -56,23 +56,22 @@
       nix-clean = "sudo nix-env --delete-generations old --profile /nix/var/nix/profiles/system && nix-env --delete-generations old && sudo nix-store --gc && sudo nix-store --optimize";
       # Git-pikakomento
       # g = "git";
+      # nix-update = "sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5"
     };
-        bashrcExtra = ''
-      # Viikoittainen päivitysfunktio
+    bashrcExtra = ''
+      # Päivitysfunktio
       nix-update() {
-        cd ~/nixos-config-v2 && \
-        nix flake update && \
-        git add flake.lock && \
-        sudo nixos-rebuild switch --flake .#nuc8i5 && \
-        git commit -m "Viikkopaivitys $(date +%Y-%m-%d)" && \
+        sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5 && \
+        echo "" && \
         flatpak update -y && \
-        flatpak uninstall --unused && \
-        echo "Päivitys suoritettu"
+        flatpak uninstall --unused --delete-data -y && \
+        echo "" && \
+        echo "Päivitys suoritettu, käynnistä tietokone uudelleen"
       }
     '';
   };
 
   # Asennusajankohta / yhteensopivuusversio,
   # kiinnittää NixOS:n home-managerin asetukset tiettyyn versioon.
-  # home.stateVersion = "25.11";  # määritetty flake.nix-tiedostossa
+  # home.stateVersion = "26.11";  # määritetty flake.nix-tiedostossa
 }
