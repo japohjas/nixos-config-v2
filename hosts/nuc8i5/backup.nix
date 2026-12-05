@@ -2,11 +2,11 @@
 
 {
   # Sisäinen Samsung SSD 500G (ext4)
-  # Kiinteästi kotelon sisällä (SATA-väylässä)
+  # Kiinteästi tietokoneen sisällä (SATA-väylässä)
   # lsblk -f
-  # UUID:
+  # UUID:925bd2ce-a873-4fa3-b056-4abd4d913f65
   fileSystems."/mnt/backup" = {
-    device = "/dev/disk/by-uuid/<uuid>";
+    device = "/dev/disk/by-uuid/925bd2ce-a873-4fa3-b056-4abd4d913f65";
     fsType = "ext4";
     options = [
       "defaults"                    # Liitetään normaalisti käynnistyksen yhteydessä

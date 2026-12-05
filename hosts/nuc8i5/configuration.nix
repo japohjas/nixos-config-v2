@@ -9,7 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./btrfs-boot-uefi.nix
-      # ./backup.nix
+      ./backup.nix
       # ./btrbk-paikallinen.nix
       # ./btrbk-usb.nix
       ../../modules/system/zram-tmp.nix
