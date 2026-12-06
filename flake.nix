@@ -89,18 +89,20 @@
           ];
         };
 
-        toshiba-l300 = mkHost {
-          hostname = "toshiba-l300";
+        acer-v3 = mkHost {
+          hostname = "acer-v3";
           username = "helmi";
           diskuuid = "c732283f-0ac9-4ce8-83cb-bb9f71198518"; # Varmuuskopiolevyn UUID
-          stateVersion = "26.05";  # Asennusajankohta / yhteensopivuusversio
+          stateVersion = "26.11";  # Asennusajankohta / yhteensopivuusversio
           hardwareModules = [
             nixos-hardware.nixosModules.common-cpu-intel
-            nixos-hardware.nixosModules.common-pc-laptop
+            # nixos-hardware.nixosModules.common-pc-laptop
             nixos-hardware.nixosModules.common-pc-laptop-ssd
           ];
           homeModules = [
-            ./modules/home/mpv-fast.nix
+            ./modules/home/git.nix
+            ./modules/home/mpv-plasma.nix
+            ./modules/home/vscode.nix
           ];
         };
       };

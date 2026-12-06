@@ -1,11 +1,11 @@
 { config, pkgs, ... }: {
 
-  # Määritetään zram 75 % kokoon fyysisestä RAM-muistista (24 Gt / 32 Gt)
+  # Määritetään zram 100 % kokoon fyysisestä RAM-muistista (16 Gt / 32 Gt)
   zramSwap = {
     enable = true;
     algorithm = "zstd";
     priority = 100; # NixOS oletus on 5
-    memoryPercent = 75;
+    memoryPercent = 100;
   };
 
   # Kernelin muistinhallinnan optimointi zramille
@@ -23,9 +23,9 @@
     "vm.page-cluster" = 0;
   };
 
-  # /tmp RAM-muistiin (enintään 24 Gt, kuluttaa muistia vain käytön mukaan)
+  # /tmp RAM-muistiin (enintään 50 % RAM-muistista, kuluttaa tilaa vain käytön mukaan)
   boot.tmp = {
     useTmpfs = true;
-    tmpfsSize = "75%";
+    tmpfsSize = "50%";
   };
 }

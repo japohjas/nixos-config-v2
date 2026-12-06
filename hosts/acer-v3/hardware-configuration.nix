@@ -8,48 +8,43 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usb_storage" "usbhid" "sd_mod" "rtsx_pci_sdmmc" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "usb_storage" "sd_mod" "sr_mod" "rtsx_pci_sdmmc" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/c096fc33-3193-406f-a17d-93f4fe2236fc";
+    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
       fsType = "btrfs";
       options = [ "subvol=@root" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/DA70-8527";
+    { device = "/dev/disk/by-uuid/F3F5-CE1D";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/c096fc33-3193-406f-a17d-93f4fe2236fc";
+    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
       fsType = "btrfs";
       options = [ "subvol=@home" ];
     };
 
   fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/c096fc33-3193-406f-a17d-93f4fe2236fc";
+    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
       fsType = "btrfs";
       options = [ "subvol=@nix" ];
     };
 
   fileSystems."/var/log" =
-    { device = "/dev/disk/by-uuid/c096fc33-3193-406f-a17d-93f4fe2236fc";
+    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
       fsType = "btrfs";
       options = [ "subvol=@var_log" ];
     };
 
-  fileSystems."/btr_pool" =
-    { device = "/dev/disk/by-uuid/c096fc33-3193-406f-a17d-93f4fe2236fc";
-      fsType = "btrfs";
-    };
-
   fileSystems."/snapshots" =
-    { device = "/dev/disk/by-uuid/c096fc33-3193-406f-a17d-93f4fe2236fc";
+    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
       fsType = "btrfs";
       options = [ "subvol=@snapshots" ];
     };
