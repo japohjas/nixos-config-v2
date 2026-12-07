@@ -140,7 +140,7 @@
     sbctl
     e2fsprogs
     (chromium.override {
-      enableWidevine = true;
+      enableWideVine = true;
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/chromium-cache"

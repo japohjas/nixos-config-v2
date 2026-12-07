@@ -135,7 +135,7 @@
     sbctl       # secureBoot
     e2fsprogs   # lsattr -d /Lataukset/tvheadend-tallenteet (No-Cow)
     (chromium.override {
-      enableWidevine = true;
+      enableWideVine = true;
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/chromium-cache"
