@@ -1,24 +1,33 @@
 { config, pkgs, ... }: {
 
   # =========================================================================
-  # MPV CONFIGURATION (Minisforum UM790 Pro / Radeon 780M + COSMIC Wayland)
+  # MPV CONFIGURATION (Minisforum UM790 Pro / Radeon 780M + PLASMA 6 Wayland)
   # =========================================================================
 
+  # Jos tökkii vaihda seuraavat, nykysillä pitäisi olla pienin tehon kulutus.
+  # gpu-api = "opengl";
+  # gpu-context = "wayland";
+  #
+  # Tarkista toisto. Käynnistä video ja paina i. Varmista yläkulman tilastoista, 
+  # että VO näyttää gpu-next ja HWDEC näyttää vaapi.
+  
   programs.mpv = {
     enable = true;
 
     config = {
-      # Ikkunointi: Annetaan COSMIC-työpöydän (tiling/floating) hallita ikkunaa
-      # Käytä fullscreen = "yes", jos haluat videon avautuvan aina koko näytölle
+      fullscreen = "yes"; # Video avautuu aina koko näytölle
       border = "no";
       keep-open = "yes";
 
-      # AMD Radeon 780M (RDNA3) + Vulkan + COSMIC Wayland -optimointi
+      # AMD Radeon 780M (RDNA3) + Vulkan + Wayland -optimointi
       vo = "gpu-next";
       gpu-context = "waylandvk";
       gpu-api = "vulkan";
       hwdec = "vaapi"; # Tukee H.264, HEVC, VP9 ja AV1 -rautapurkua
       ao = "pipewire";
+
+      # Plasma 6 Wayland -värienhallinta (valinnainen, hyödyllinen HDR-näytöillä)
+      # target-colorspace-hint = "yes";
 
       # Korkealaatuiset skaalaimet (Radeon 780M jaksaa nämä kevyesti)
       scale = "ewa_lanczossharp";
