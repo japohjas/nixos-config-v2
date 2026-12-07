@@ -12,11 +12,12 @@
       border = "no";
 
       # Oletuksena rautapurku (pitää CPU-kuorman ja lämmöt alhaisina).
-      # Jos .ts-tallenteessa on signaalivirheestä johtuvaa vihreää palikoitumista,
-      # paina toiston aikana Ctrl+h kytkeäksesi rautapurun pois.
+      # Jos tallenteen signaalivirhe aiheuttaa vihreää palikoitumista,
+      # paina Ctrl+h vaihtaaksesi kyseisen videon ajaksi ohjelmalliseen purkuun.
+      # Cache pienentäminen poistaa vihreän palikoitumisen.
       hwdec = "vaapi-copy";
-      # hwdec-codecs = "h264,mpeg2video";
-      # vd-lavc-threads = 4;
+      hwdec-codecs = "h264,mpeg2video";
+      vd-lavc-threads = 4;
 
       # Videoulostulo (Intel HD 4000 OpenGL + Wayland)
       vo = "gpu";
@@ -24,12 +25,12 @@
       gpu-api = "opengl";
       ao = "pipewire";
 
-      # Puskurointi ja RAM-suorituskyky (.ts- ja DVB-tallenteille)
+      # Kevyt puskuri SSD-levylle (ei ruuhkauta HD 4000:n jaettua DDR3-väylää)
       cache = "yes";
-      demuxer-max-bytes = "150MiB";
-      demuxer-max-back-bytes = "30MiB";
+      demuxer-max-bytes = "50MiB";
+      demuxer-max-back-bytes = "15MiB";
 
-      # Kevyempi lomituksenpoisto (säästää merkittävästi i3-3110M:n CPU-tehoa)
+      # Automaattinen lomituksenpoisto 1080i/576i DVB-lähetyksille, päälle d-näppäimellä
       # deinterlace = "auto";
       # deinterlace-field-parity = "auto";
 
@@ -39,7 +40,7 @@
       dscale = "bilinear";
       dither-depth = "no";
 
-      # Kevyt tahdistus (säästää CPU-tehoa ikkunoidussa tilassa)
+      # Kevyt tahdistus (säästää CPU-tehoa)
       video-sync = "audio";
       interpolation = "no";
 
@@ -62,7 +63,7 @@
     };
 
     bindings = {
-      "Ctrl+h" = "cycle-values hwdec vaapi-copy no"; # Vaihtaa rautapurun lennosta
+      "Ctrl+h" = "cycle-values hwdec vaapi-copy no";
       "MBTN_MID" = "set speed 1.0";
       "WHEEL_UP" = "add speed +0.1";
       "WHEEL_DOWN" = "add speed -0.1";
