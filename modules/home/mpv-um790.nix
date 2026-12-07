@@ -15,9 +15,10 @@
     enable = true;
 
     config = {
-      fullscreen = "yes"; # Video avautuu aina koko näytölle
+      # fullscreen = "yes"; # Video avautuu aina koko näytölle
+      window-maximized = "yes";
       border = "no";
-      keep-open = "yes";
+      # keep-open = "yes";
 
       # AMD Radeon 780M (RDNA3) + Vulkan + Wayland -optimointi
       vo = "gpu-next";

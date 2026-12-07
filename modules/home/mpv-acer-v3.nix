@@ -1,7 +1,7 @@
 { config, pkgs, ... }: {
 
   # =========================================================================
-  # MPV CONFIGURATION (Acer Aspire V3-771 / HD Graphics 4000 + Plasma 6.8)
+  # MPV CONFIGURATION (Acer Aspire V3-771 / i3-3110M + Plasma 6.8 Wayland)
   # =========================================================================
 
   programs.mpv = {
@@ -9,35 +9,37 @@
 
     config = {
       # Koko näyttö sallii Plasma 6.8 KWinin Direct Scanout -ohituksen (poistaa repeilyn)
-      fullscreen = "yes";
+      # fullscreen = "yes";
+      window-maximized = "yes";
       border = "no";
-      keep-open = "yes";
+      # keep-open = "yes";
 
-      # Intel HD Graphics 4000 (Ivy Bridge / Mesa crocus) + Wayland
+      # Ohjelmallinen purku (estää HD Graphics 4000 VA-API -ajurin vihreät virheet)
+      hwdec = "no";
+      # hwdec = "vaapi-copy";  # .ts vihrää palikoitumista
+      vd-lavc-threads = 4;
+
+      # Videoulostulo (Intel HD 4000 OpenGL + Wayland)
       vo = "gpu";
       gpu-context = "wayland";
       gpu-api = "opengl";
-
-      # vaapi-copy estää vihreän kuvan; rautapurku vain tuetuille koodekeille
-      hwdec = "vaapi-copy";
-      hwdec-codecs = "h264,mpeg2video";
       ao = "pipewire";
 
-      # Puskurointi ja RAM-suorituskyky (16 GiB RAM mahdollistaa reilun puskurin)
+      # Puskurointi ja RAM-suorituskyky (.ts- ja DVB-tallenteille)
       cache = "yes";
       demuxer-max-bytes = "250MiB";
       demuxer-max-back-bytes = "50MiB";
 
-      # Lomituksenpoisto 1080i/576i DVB-tallenteille (toimii vakaasti vaapi-copy-tilassa)
+      # Automaattinen lomituksenpoisto 1080i/576i DVB-lähetyksille
       deinterlace = "auto";
 
-      # Kevyet skaalaimet 1600x900-näytölle (ei kuormita HD 4000 -piiriä)
+      # Kevyet ja nopeat skaalaimet 1600x900-näytölle
       scale = "bilinear";
       cscale = "bilinear";
       dscale = "bilinear";
       dither-depth = "no";
 
-      # Tahdistus 60 Hz -paneelille ilman raskasta interpolointia
+      # Tasainen tahdistus 60 Hz -paneelille ilman raskasta interpolointia
       video-sync = "display-resample";
       interpolation = "no";
 
