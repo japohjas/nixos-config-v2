@@ -58,9 +58,6 @@
             nixos-hardware.nixosModules.minisforum-um790-pro
           ];
           homeModules = [
-            # ./modules/home/chromium.nix
-            # ./modules/home/firefox.nix
-            # ./modules/home/vivaldi.nix
             ./modules/home/gimp.nix
             ./modules/home/git.nix
             ./modules/home/mpv-plasma.nix
@@ -78,9 +75,6 @@
             nixos-hardware.nixosModules.intel-nuc-8i7beh
           ];
           homeModules = [
-            # ./modules/home/chromium.nix
-            # ./modules/home/firefox.nix
-            # ./modules/home/vivaldi.nix
             # ./modules/home/gimp.nix
             ./modules/home/git.nix
             ./modules/home/mpv-plasma.nix
@@ -100,8 +94,9 @@
             nixos-hardware.nixosModules.common-pc-laptop-ssd
           ];
           homeModules = [
+            ./modules/home/gimp.nix
             ./modules/home/git.nix
-            ./modules/home/mpv-plasma.nix
+            ./modules/home/mpv-acer-v3.nix
             ./modules/home/vscode.nix
           ];
         };
