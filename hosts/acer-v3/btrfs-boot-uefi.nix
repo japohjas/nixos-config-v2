@@ -159,6 +159,7 @@
         "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
         "--disable-features=Vulkan"
         "--ignore-gpu-blocklist"
+        "--disk-cache-dir=/tmp/chromium-cache"
       ];
     })
     (vivaldi.override {
@@ -169,6 +170,7 @@
         "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
         "--disable-features=Vulkan"
         "--ignore-gpu-blocklist"
+        "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
     })
   ];
