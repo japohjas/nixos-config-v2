@@ -28,7 +28,7 @@
   };
 
   environment.sessionVariables = {
-    # NIXOS_OZONE_WL = "1";
+    NIXOS_OZONE_WL = "1";
     LIBVA_DRIVER_NAME = "i965";
   };
 
@@ -96,11 +96,7 @@
       "browser.cache.disk.enable" = false;
       "browser.cache.memory.enable" = true;
       "browser.cache.memory.capacity" = 524288; # 512 MiB
-      "media.ffmpeg.vaapi.enabled" = true;
-      "media.hardware-video-decoding.enabled" = true;
       "media.hardware-video-decoding.force-enabled" = true;
-      "gfx.webrender.all" = true;
-      # Estä VP9 ja AV1, jotta YouTube ym. tarjoavat kevyttä H.264-videota (ainoa jota HD 4000 purkaa rautatasolla)
       "media.mediasource.vp9.enabled" = false;
       "media.av1.enabled" = false;
     };
@@ -144,12 +140,9 @@
     sbctl
     e2fsprogs
     (chromium.override {
-      enableWideVine = true;
+      enableWidevine = true;
       commandLineArgs = [
-        "--ozone-platform=wayland"
-        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
-        "--disable-features=Vulkan"
-        "--ignore-gpu-blocklist"
+        "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/chromium-cache"
       ];
     })
@@ -157,10 +150,7 @@
       proprietaryCodecs = true;
       enableWidevine = true;
       commandLineArgs = [
-        "--ozone-platform=wayland"
-        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
-        "--disable-features=Vulkan"
-        "--ignore-gpu-blocklist"
+        "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
     })

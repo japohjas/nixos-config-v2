@@ -16,8 +16,9 @@
       # paina Ctrl+h vaihtaaksesi kyseisen videon ajaksi ohjelmalliseen purkuun.
       # Cache pienentäminen poistaa vihreän palikoitumisen.
       hwdec = "vaapi-copy";
-      hwdec-codecs = "h264,mpeg2video";
-      vd-lavc-threads = 4;
+      # hwdec = "auto-safe";
+      # hwdec-codecs = "h264,mpeg2video";
+      # vd-lavc-threads = 4;
 
       # Videoulostulo (Intel HD 4000 OpenGL + Wayland)
       vo = "gpu";
@@ -27,8 +28,8 @@
 
       # Kevyt puskuri SSD-levylle (ei ruuhkauta HD 4000:n jaettua DDR3-väylää)
       cache = "yes";
-      demuxer-max-bytes = "50MiB";
-      demuxer-max-back-bytes = "15MiB";
+      demuxer-max-bytes = "150MiB";
+      demuxer-max-back-bytes = "30MiB";
 
       # Automaattinen lomituksenpoisto 1080i/576i DVB-lähetyksille, päälle d-näppäimellä
       # deinterlace = "auto";

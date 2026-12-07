@@ -30,6 +30,12 @@
     "/btr_pool".options = [ "subvolid=5" "compress=zstd:1" "noatime" "discard=async" ];
   };
 
+  # Hoitaa Wayland-tuen Chromiumille, Vivaldille ja Electron-sovelluksille
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    LIBVA_DRIVER_NAME = "iHD";  # hw flakesta
+  };
+
   hardware.bluetooth.enable = true;
 
   nix.gc = {
@@ -91,11 +97,9 @@
       "browser.cache.memory.enable" = true;
       "browser.cache.memory.capacity" = 1048576; # 1 GiB
 
-      # Intel VA-API -laitteistokiihdytys
-      "media.ffmpeg.vaapi.enabled" = true;
+      # Intel Iris Plus 655 -optimointi (VP9/H.264 rautapurku, ei raskasta AV1-ohjelmistopurkua)
       "media.hardware-video-decoding.force-enabled" = true;
-      "media.rdd-ffmpeg.enabled" = true;
-      "gfx.webrender.all" = true;
+      "media.av1.enabled" = false;
     };
   };
 
@@ -127,18 +131,13 @@
     btrfs-progs
     exfatprogs
     libva-utils # vainfo-komento VA-API-tarkistukseen
-    kdePackages.kwallet
-    kdePackages.kwallet-pam
-    kdePackages.kwalletmanager
     kdePackages.kalk
     sbctl       # secureBoot
     e2fsprogs   # lsattr -d /Lataukset/tvheadend-tallenteet (No-Cow)
     (chromium.override {
-      enableWideVine = true;
+      enableWidevine = true;
       commandLineArgs = [
-        "--enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoDecoder,UseOzonePlatform"
-        "--ozone-platform=wayland"
-        "--ignore-gpu-blocklist"
+        "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/chromium-cache"
       ];
     })
@@ -146,9 +145,7 @@
       proprietaryCodecs = true;
       enableWidevine = true;
       commandLineArgs = [
-        "--enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoDecoder,UseOzonePlatform"
-        "--ozone-platform=wayland"
-        "--ignore-gpu-blocklist"
+        "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
     })
@@ -162,11 +159,5 @@
     isNormalUser = true;
     description = "Käyttäjä ${username} koneella ${hostname}";
     extraGroups = [ "networkmanager" "wheel" "video" ];
-  };
-
-  # Wayland & Intel VA-API ympäristömuuttujat
-  environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-    # LIBVA_DRIVER_NAME = "iHD";  # hw flakesta
   };
 }
