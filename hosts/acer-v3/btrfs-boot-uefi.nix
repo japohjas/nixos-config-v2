@@ -117,19 +117,9 @@
     };
   };
 
-  # CHROMIUM (Widevine DRM + VA-API + Wayland + /tmp-välimuisti)
+  # CHROMIUM (Policy-asetukset)
   programs.chromium = {
     enable = true;
-    package = pkgs.chromium.override {
-      enableWideVine = true;
-      commandLineArgs = [
-        "--ozone-platform=wayland"
-        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
-        "--disable-features=Vulkan" # Erittäin hyvä Ivy Bridgelle (HD 4000 tukee Vulkan 1.0:aa vain puutteellisesti)
-        "--ignore-gpu-blocklist"
-        "--disk-cache-dir=/tmp/chromium-cache"
-      ];
-    };
     extraOpts = {
       "DiskCacheSize" = 104857600; # 100 MiB
     };
@@ -151,7 +141,7 @@
     extraGroups = [ "networkmanager" "wheel" "video" ];
   };
 
- environment.systemPackages = with pkgs; [
+   environment.systemPackages = with pkgs; [
     git
     vim
     wget
@@ -162,6 +152,15 @@
     kdePackages.kalk
     sbctl
     e2fsprogs
+    (chromium.override {
+      enableWideVine = true;
+      commandLineArgs = [
+        "--ozone-platform=wayland"
+        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
+        "--disable-features=Vulkan"
+        "--ignore-gpu-blocklist"
+      ];
+    })
     (vivaldi.override {
       proprietaryCodecs = true;
       enableWidevine = true;
@@ -170,7 +169,6 @@
         "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
         "--disable-features=Vulkan"
         "--ignore-gpu-blocklist"
-        "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
     })
   ];
