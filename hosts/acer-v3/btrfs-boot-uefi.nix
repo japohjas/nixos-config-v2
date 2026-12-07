@@ -27,13 +27,19 @@
     "/snapshots".options = [ "subvol=@snapshots" "compress=zstd:1" "noatime" "discard=async" ];
   };
 
+  # INTEL IVY BRIDGE (i3-3110M / HD Graphics 4000) LAITTEISTOKIIHDYTYS
+  hardware.cpu.intel.updateMicrocode = true;
   hardware.graphics = {
     enable = true;
-    extraPackages = with pkgs; [ intel-vaapi-driver ];
+    enable32Bit = true;
+    extraPackages = with pkgs; [
+      intel-vaapi-driver # Klassinen i965-ajuri (Ivy Bridge ei tue uudempaa intel-media-driveria)
+      libvdpau-va-gl
+    ];
   };
 
   environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
+    # NIXOS_OZONE_WL = "1";
     LIBVA_DRIVER_NAME = "i965";
   };
 
@@ -94,22 +100,36 @@
     pulse.enable = true;
   };
 
-  # FIREFOX (RAM-välimuisti + Ivy Bridge VA-API)
+  # FIREFOX (RAM-välimuisti + Ivy Bridge H.264 VA-API)
   programs.firefox = {
     enable = true;
     preferences = {
       "browser.cache.disk.enable" = false;
       "browser.cache.memory.enable" = true;
       "browser.cache.memory.capacity" = 524288; # 512 MiB
+      "media.ffmpeg.vaapi.enabled" = true;
       "media.hardware-video-decoding.enabled" = true;
       "media.hardware-video-decoding.force-enabled" = true;
       "gfx.webrender.all" = true;
+      # Estä VP9 ja AV1, jotta YouTube ym. tarjoavat kevyttä H.264-videota (ainoa jota HD 4000 purkaa rautatasolla)
+      "media.mediasource.vp9.enabled" = false;
+      "media.av1.enabled" = false;
     };
   };
 
-  # CHROMIUM (Widevine DRM + VA-API + välimuisti /tmp-levylle)
+  # CHROMIUM (Widevine DRM + VA-API + Wayland + /tmp-välimuisti)
   programs.chromium = {
     enable = true;
+    package = pkgs.chromium.override {
+      enableWideVine = true;
+      commandLineArgs = [
+        "--ozone-platform=wayland"
+        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
+        "--disable-features=Vulkan" # Erittäin hyvä Ivy Bridgelle (HD 4000 tukee Vulkan 1.0:aa vain puutteellisesti)
+        "--ignore-gpu-blocklist"
+        "--disk-cache-dir=/tmp/chromium-cache"
+      ];
+    };
     extraOpts = {
       "DiskCacheSize" = 104857600; # 100 MiB
     };
@@ -131,37 +151,24 @@
     extraGroups = [ "networkmanager" "wheel" "video" ];
   };
 
-  environment.systemPackages = with pkgs; [
+ environment.systemPackages = with pkgs; [
     git
     vim
     wget
     btrfs-progs
     exfatprogs
     libva-utils
-    kdePackages.kwallet
-    kdePackages.kwallet-pam
-    kdePackages.kwalletmanager
+    intel-gpu-tools
     kdePackages.kalk
     sbctl
     e2fsprogs
-    (chromium.override {
-      enableWideVine = true;
-      commandLineArgs = [
-        "--enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoDecoder"
-        "--disable-features=Vulkan"
-        "--ozone-platform=wayland"
-        "--ignore-gpu-blocklist"
-        "--disk-cache-dir=/tmp/chromium-cache"
-      ];
-    })
-
     (vivaldi.override {
       proprietaryCodecs = true;
       enableWidevine = true;
       commandLineArgs = [
-        "--enable-features=VaapiVideoDecodeLinuxGL,VaapiVideoDecoder"
-        "--disable-features=Vulkan"
         "--ozone-platform=wayland"
+        "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecoder"
+        "--disable-features=Vulkan"
         "--ignore-gpu-blocklist"
         "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
