@@ -90,6 +90,7 @@
           stateVersion = "26.11";  # Asennusajankohta / yhteensopivuusversio
           hardwareModules = [
             nixos-hardware.nixosModules.common-cpu-intel
+            nixos-hardware.nixosModules.common-gpu-intel
             nixos-hardware.nixosModules.common-pc-laptop
             nixos-hardware.nixosModules.common-pc-laptop-ssd
           ];

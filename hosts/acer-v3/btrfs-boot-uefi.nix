@@ -27,17 +27,6 @@
     "/snapshots".options = [ "subvol=@snapshots" "compress=zstd:1" "noatime" "discard=async" ];
   };
 
-  # INTEL IVY BRIDGE (i3-3110M / HD Graphics 4000) LAITTEISTOKIIHDYTYS
-  hardware.cpu.intel.updateMicrocode = true;
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    extraPackages = with pkgs; [
-      intel-vaapi-driver # Klassinen i965-ajuri (Ivy Bridge ei tue uudempaa intel-media-driveria)
-      libvdpau-va-gl
-    ];
-  };
-
   environment.sessionVariables = {
     # NIXOS_OZONE_WL = "1";
     LIBVA_DRIVER_NAME = "i965";
