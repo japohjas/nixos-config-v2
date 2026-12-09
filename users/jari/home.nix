@@ -1,38 +1,28 @@
 { config, pkgs, ... }: {
    
-  imports = [
-    # ./modules/home/chrome.nix
-    # ../../modules/home/chromium.nix
-    # ../../modules/home/firefox.nix
-    # ../../modules/home/gimp.nix
-    # ../../modules/home/git.nix
-    # ../../modules/home/mpv.nix
-    # ../../modules/home/vivaldi.nix
-    # ../../modules/home/vscode.nix
-    # ../../modules/home/yt-dlp.nix
-  ];
   
   home.packages = with pkgs; [
     
     # Apuohjelmat ja järjestelmä
-    gnome-disk-utility      # udisks graafinen käyttöliittymä
-    gnome-calculator        # Laskin
-    cosmic-ext-calculator   # Laskin
-    papers                  # GNOME:n dokumenttikatselin (PDF)
+    # gnome-disk-utility      # udisks graafinen käyttöliittymä
+    # gnome-calculator        # Laskin
+    # cosmic-ext-calculator   # Laskin
+    # papers                  # GNOME:n dokumenttikatselin (PDF)
     htop                    # Järjestelmämonitori terminaalissa
     fastfetch               # Järjestelmätietojen haku
 
     # Cosmic Desktop -kokeilut (unstable)
-    cosmic-viewer           # Yksinkertainen kuvakatselin
+    # cosmic-viewer           # Yksinkertainen kuvakatselin
     darktable
     digikam
 
     # Multimedia ja DVB-T (Digi-TV)
-    w_scan2                 # Kanavahaku (esim. w_scan2 -ft -c FI > ~/.config/mpv/channels.conf.ter)
+    # w_scan2                 # Kanavahaku (esim. w_scan2 -ft -c FI > ~/.config/mpv/channels.conf.ter)
     # ffmpeg-full             # Kattavat video- ja audio-konversiotyökalut
     
     # Tietoturva
     keepassxc               # Salasanahallinta
+    video-downloader
 
     # Kommentoidut vaihtoehdot (helppo ottaa käyttöön poistamalla #)
     # catfish               # Tiedostohaku

@@ -1,7 +1,6 @@
 { config, pkgs, lib, username, hostname, ... }:
 
 {
-
   # Käynnistyslataimen asetukset (UEFI / Limine)
   boot.loader = {
     efi.canTouchEfiVariables = true;
@@ -36,16 +35,14 @@
     LIBVA_DRIVER_NAME = "iHD";  # hw flakesta
   };
 
-  hardware.bluetooth.enable = true;
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-  nix.settings.auto-optimise-store = true;
-
   networking.hostName = hostname;
+
+  # OMAN KÄYTTÄJÄN LUONTI
+  users.users."${username}" = {
+    isNormalUser = true;
+    description = "Käyttäjä ${username} koneella ${hostname}";
+    extraGroups = [ "networkmanager" "wheel" "video" ];
+  };
 
   # AIKAVYÖHYKE, KIELI JA NÄPPÄIMISTÖ
   time.timeZone = "Europe/Helsinki";
@@ -70,12 +67,6 @@
   services.xserver.xkb = {
     layout = "fi";
     variant = "";
-  };
-
-  # KDE PLASMA 6 TYÖPÖYTÄ JA KIRJAUTUMISRUUTU (NixOS 26.05+)
-  services = {
-    desktopManager.plasma6.enable = true;
-    displayManager.plasma-login-manager.enable = true;
   };
 
   # ÄÄNET (PipeWire)
@@ -150,14 +141,4 @@
       ];
     })
   ];
-
-  # LAN & WLAN VERKKOASETUKSET (Intel Wireless-AC 9560 & I219-V)
-  networking.networkmanager.enable = true;
-
-  # OMAN KÄYTTÄJÄN LUONTI
-  users.users."${username}" = {
-    isNormalUser = true;
-    description = "Käyttäjä ${username} koneella ${hostname}";
-    extraGroups = [ "networkmanager" "wheel" "video" ];
-  };
 }

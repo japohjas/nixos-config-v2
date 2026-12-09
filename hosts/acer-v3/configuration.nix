@@ -8,6 +8,8 @@
     ../../modules/system/pctv-firmware.nix
     ../../modules/btrfs/btrfs.nix
     ../../modules/btrfs/tvheadend-btrfs.nix
+    ../../modules/system/garbage-collection.nix
+    ../../modules/system/plasma-desktop.nix
   ];
 
   system.stateVersion = "26.11";

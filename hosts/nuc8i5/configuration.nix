@@ -1,7 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 { config, lib, pkgs, ... }:
 
 {
@@ -16,6 +12,8 @@
       ../../modules/system/pctv-firmware.nix
       ../../modules/btrfs/btrfs.nix
       ../../modules/btrfs/tvheadend-btrfs.nix
+      ../../modules/system/garbage-collection.nix
+      ../../modules/system/plasma-desktop.nix
     ];
 
   # Use the systemd-boot EFI boot loader.

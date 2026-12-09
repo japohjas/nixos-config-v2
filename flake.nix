@@ -62,7 +62,7 @@
             ./modules/home/git.nix
             ./modules/home/mpv-plasma.nix
             ./modules/home/vscode.nix
-            ./modules/home/yt-dlp.nix
+            # ./modules/home/yt-dlp.nix
           ];
         };
 
@@ -76,9 +76,9 @@
           ];
           homeModules = [
             # ./modules/home/gimp.nix
-            ./modules/home/git.nix
+            # ./modules/home/git.nix
             ./modules/home/mpv-plasma.nix
-            ./modules/home/vscode.nix
+            # ./modules/home/vscode.nix
             # ./modules/home/yt-dlp.nix
           ];
         };
@@ -96,9 +96,9 @@
           ];
           homeModules = [
             ./modules/home/gimp.nix
-            ./modules/home/git.nix
+            # ./modules/home/git.nix
             ./modules/home/mpv-acer-v3.nix
-            ./modules/home/vscode.nix
+            # ./modules/home/vscode.nix
           ];
         };
       };

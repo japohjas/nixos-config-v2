@@ -23,7 +23,8 @@
     "h /home/${username}/Lataukset/VideoDownloader - - - - +C"
 
     # 3. Annetaan Video Downloader Flatpakille oikeus KÄYTTÄÄ TÄSMÄLLEEN kyseistä kansiota
-    "f /var/lib/flatpak/overrides/com.github.unrud.VideoDownloader 0644 root root - [Context]\nfilesystems=/home/${username}/Lataukset/VideoDownloader;"
+    # "f /var/lib/flatpak/overrides/com.github.unrud.VideoDownloader 0644 root root - [Context]\nfilesystems=/home/${username}/Lataukset/VideoDownloader;"
+    # VideoDownloader asennetaan home managerin kautta
   ];
 
     # --- BTRFS AUTOMAATTINEN YLLÄPITO ---

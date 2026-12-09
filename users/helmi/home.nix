@@ -1,27 +1,16 @@
 { config, pkgs, ... }: {
    
-  imports = [
-    # ./modules/home/chrome.nix
-    # ../../modules/home/chromium.nix
-    # ../../modules/home/firefox.nix
-    # ../../modules/home/gimp.nix
-    # ../../modules/home/git.nix
-    # ../../modules/home/mpv-fast.nix
-    # ../../modules/home/vivaldi.nix
-    # ../../modules/home/vscode.nix
-    # ../../modules/home/yt-dlp.nix
-  ];
   
   home.packages = with pkgs; [
     
     # Apuohjelmat ja järjestelmä
     # gnome-disk-utility      # udisks graafinen käyttöliittymä
-    gnome-calculator        # Laskin
+    # gnome-calculator        # Laskin
     # cosmic-ext-calculator   # Laskin
     # papers                  # GNOME:n dokumenttikatselin (PDF)
     htop                    # Järjestelmämonitori terminaalissa
     fastfetch               # Järjestelmätietojen haku
-    atril                   # Kevyt PDF-katselin
+    # atril                   # Kevyt PDF-katselin
 
     # Cosmic Desktop -kokeilut (unstable)
     # cosmic-viewer           # Yksinkertainen kuvakatselin
@@ -29,11 +18,12 @@
     digikam
 
     # Multimedia ja DVB-T (Digi-TV)
-    w_scan2                 # Kanavahaku (esim. w_scan2 -ft -c FI > ~/.config/mpv/channels.conf.ter)
+    # w_scan2                 # Kanavahaku (esim. w_scan2 -ft -c FI > ~/.config/mpv/channels.conf.ter)
     # ffmpeg-full             # Kattavat video- ja audio-konversiotyökalut
     
     # Tietoturva
     keepassxc               # Salasanahallinta
+    video-downloader
 
     # Kommentoidut vaihtoehdot (helppo ottaa käyttöön poistamalla #)
     # catfish               # Tiedostohaku
@@ -59,16 +49,14 @@
     };
 
     bashrcExtra = ''
-      # Viikoittainen päivitysfunktio
+      # Päivitysfunktio
       nix-update() {
-        cd ~/nixos-config-v2 && \
-        nix flake update && \
-        git add flake.lock && \
-        sudo nixos-rebuild switch --flake .#toshiba-l300 && \
-        git commit -m "Viikkopaivitys $(date +%Y-%m-%d)" && \
+        sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#acer-v3 && \
+        echo "" && \
         flatpak update -y && \
-        flatpak uninstall --unused && \
-        echo "Päivitys suoritettu"
+        flatpak uninstall --unused --delete-data -y && \
+        echo "" && \
+        echo "Päivitys suoritettu, käynnistä tietokone uudelleen"
       }
     '';
   };

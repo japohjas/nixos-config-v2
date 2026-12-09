@@ -1,16 +1,5 @@
 { config, pkgs, ... }: {
 
-  imports = [
-    # ./modules/home/chrome.nix
-    # ../../modules/home/chromium.nix
-    # ../../modules/home/firefox.nix
-    # ../../modules/home/gimp.nix
-    # ../../modules/home/git.nix
-    # ../../modules/home/mpv.nix
-    # ../../modules/home/vivaldi.nix
-    # ../../modules/home/vscode.nix
-    # ../../modules/home/yt-dlp.nix
-  ];
 
   home.packages = with pkgs; [
 

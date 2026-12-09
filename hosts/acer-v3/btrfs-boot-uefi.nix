@@ -32,22 +32,15 @@
     LIBVA_DRIVER_NAME = "i965";
   };
 
-  hardware.bluetooth.enable = true;
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
-
-  nix.settings = {
-    auto-optimise-store = true;
-    experimental-features = [ "nix-command" "flakes" ];
-  };
-
   networking.hostName = hostname;
-  networking.networkmanager.enable = true;
 
+  # KÄYTTÄJÄTILI
+  users.users.helmi = {
+    isNormalUser = true;
+    description = "Käyttäjä ${username} koneella ${hostname}";
+    extraGroups = [ "networkmanager" "wheel" "video" ];
+  };
+  
   # AIKAVYÖHYKE, KIELI JA NÄPPÄIMISTÖ
   time.timeZone = "Europe/Helsinki";
   i18n.defaultLocale = "fi_FI.UTF-8";
@@ -71,12 +64,6 @@
   services.xserver.xkb = {
     layout = "fi";
     variant = "";
-  };
-
-  # KDE PLASMA 6 TYÖPÖYTÄ JA PLASMA LOGIN MANAGER
-  services = {
-    desktopManager.plasma6.enable = true;
-    displayManager.plasma-login-manager.enable = true;
   };
 
   # ÄÄNET (PipeWire)
@@ -120,15 +107,9 @@
   services.flatpak.enable = true;
   
   nixpkgs.config.allowUnfree = true;
-
-  # KÄYTTÄJÄTILI
-  users.users.helmi = {
-    isNormalUser = true;
-    description = "Käyttäjä ${username} koneella ${hostname}";
-    extraGroups = [ "networkmanager" "wheel" "video" ];
-  };
-
-   environment.systemPackages = with pkgs; [
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  
+  environment.systemPackages = with pkgs; [
     git
     vim
     wget
