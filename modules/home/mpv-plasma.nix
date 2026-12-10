@@ -17,7 +17,7 @@
       vo = "gpu";
       gpu-context = "wayland";
       gpu-api = "opengl";
-      hwdec = "vaapi"; # Pakottaa suoran Intel VA-API -rautapurun
+      hwdec = "vaapi"; # Pakottaa suoran -rautapurun
       ao = "pipewire";
 
       # Puskurointi ja RAM-suorituskyky (.ts- ja DVB-tallenteille)
@@ -57,6 +57,7 @@
     };
 
     bindings = {
+      "MBTN_LEFT" = "cycle pause";       # Vasen klikkaus: Tauota / Jatka videota
       "MBTN_MID" = "set speed 1.0";
       "WHEEL_UP" = "add speed +0.1";
       "WHEEL_DOWN" = "add speed -0.1";
