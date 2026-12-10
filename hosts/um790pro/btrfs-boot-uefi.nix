@@ -12,7 +12,7 @@
       maxGenerations = 10;
 
       extraEntries = ''
-        /Windows 11
+        /Windows 11 Secureboot
           protocol: efi
           path: uuid(0d925d53-2327-4b29-bbe6-6b9f704da461):/EFI/Microsoft/Boot/bootmgfw.efi
       '';
@@ -138,6 +138,7 @@
       enableWideVine = true;
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
+        "--disable-features=WaylandWpColorManagerV1"  # korjaa värit Chromiumissa (plasma Wayland)
         "--disk-cache-dir=/tmp/chromium-cache"
       ];
     })
@@ -146,6 +147,7 @@
       enableWidevine = true;
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
+        "--disable-features=WaylandWpColorManagerV1"  # korjaa värit Chromiumissa (plasma Wayland)
         "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
     })

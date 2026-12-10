@@ -129,6 +129,7 @@
       enableWideVine = true;
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
+        "--disable-features=WaylandWpColorManagerV1"  # korjaa värit Chromiumissa (plasma Wayland)
         "--disk-cache-dir=/tmp/chromium-cache"
       ];
     })
@@ -137,6 +138,7 @@
       enableWidevine = true;
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
+        "--disable-features=WaylandWpColorManagerV1"  # korjaa värit Chromiumissa (plasma Wayland)
         "--disk-cache-dir=/tmp/vivaldi-cache"
       ];
     })
