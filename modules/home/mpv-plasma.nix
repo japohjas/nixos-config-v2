@@ -23,7 +23,7 @@
       # Puskurointi ja RAM-suorituskyky (.ts- ja DVB-tallenteille)
       cache = "yes";
       demuxer-max-bytes = "150MiB";
-      demuxer-max-back-bytes = "30MiB";
+      demuxer-max-back-bytes = "50MiB";
 
       # Automaattinen lomituksenpoisto 1080i/576i DVB-lähetyksille
       deinterlace = "auto";

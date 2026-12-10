@@ -1,57 +1,44 @@
 { config, pkgs, ... }: {
 
   # =========================================================================
-  # MPV CONFIGURATION (Minisforum UM790 Pro / Radeon 780M + PLASMA 6 Wayland)
+  # MPV CONFIGURATION (Yhteinen: NUC8i5BEH & UM790 Pro - KDE Plasma 6 Wayland)
   # =========================================================================
 
-  # Jos tökkii vaihda seuraavat, nykysillä pitäisi olla pienin tehon kulutus.
-  # gpu-api = "opengl";
-  # gpu-context = "wayland";
-  #
-  # Tarkista toisto. Käynnistä video ja paina i. Varmista yläkulman tilastoista, 
-  # että VO näyttää gpu-next ja HWDEC näyttää vaapi.
-  
   programs.mpv = {
     enable = true;
 
     config = {
-      # fullscreen = "yes"; # Video avautuu aina koko näytölle
+      # Ikkunointi: Koko näyttö mahdollistaa KWinin Direct Scanout -ohituksen
+      # fullscreen = "yes";
       window-maximized = "yes";
       border = "no";
-      # keep-open = "yes";
 
-      # AMD Radeon 780M (RDNA3) + Vulkan + Wayland -optimointi
-      vo = "gpu-next";
-      gpu-context = "waylandvk";
-      gpu-api = "vulkan";
-      hwdec = "vaapi"; # Tukee H.264, HEVC, VP9 ja AV1 -rautapurkua
+      # Intel Iris Plus 655 & AMD Radeon 780M (KDE Wayland + VA-API)
+      vo = "gpu";
+      gpu-context = "wayland";
+      gpu-api = "opengl";
+      hwdec = "vaapi"; # Toimii suoraan sekä Intel iHD- että AMD Mesa -ajureilla
       ao = "pipewire";
 
-      # Plasma 6 Wayland -värienhallinta (valinnainen, hyödyllinen HDR-näytöillä)
-      # target-colorspace-hint = "yes";
-
-      # Korkealaatuiset skaalaimet (Radeon 780M jaksaa nämä kevyesti)
-      scale = "ewa_lanczossharp";
-      cscale = "ewa_lanczossharp";
-      dscale = "mitchell";
-      correct-downscaling = "yes";
-      linear-downscaling = "yes";
-      sigmoid-upscaling = "yes";
-      dither-depth = "auto";
-
-      # Puskurointi ja RAM-suorituskyky (.ts-, DVB- ja 4K-tallenteille)
+      # Puskurointi ja ajansiirto RAM-muistissa (n. 10-15 min HD DVB-T2 -tauko)
       cache = "yes";
-      demuxer-max-bytes = "150MiB";
-      demuxer-max-back-bytes = "30MiB";
+      demuxer-max-bytes = "1GiB";
+      demuxer-max-back-bytes = "250MiB";
 
       # Automaattinen lomituksenpoisto 1080i/576i DVB-lähetyksille
       deinterlace = "auto";
+
+      # Terävämpi skaalaus (molemmat GPU:t jaksavat tämän helposti)
+      scale = "spline36";
+      cscale = "spline36";
+      dscale = "mitchell";
+      dither-depth = "auto";
 
       # Kevyt tahdistus ilman raskasta interpolointia
       video-sync = "audio";
       interpolation = "no";
 
-      # Tekstitykset ja kielet
+      # Tekstitykset ja kielet (DVB + Teksti-TV)
       sub-auto = "all";
       sub-font = "sans-serif";
       sub-font-size = "44";
@@ -70,6 +57,7 @@
     };
 
     bindings = {
+      "MBTN_LEFT" = "cycle pause";       # Vasen klikkaus: Tauota / Jatka videota
       "MBTN_MID" = "set speed 1.0";
       "WHEEL_UP" = "add speed +0.1";
       "WHEEL_DOWN" = "add speed -0.1";
