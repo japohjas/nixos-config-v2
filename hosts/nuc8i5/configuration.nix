@@ -12,7 +12,7 @@
       ../../modules/btrfs/btrfs-options.nix
       ../../modules/btrfs/tvheadend-btrfs.nix
       ../../modules/btrfs/btrbk-paikallinen.nix
-      ../../modules/btrfs/btrbk-usb.nix
+      # ../../modules/btrfs/btrbk-usb.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
