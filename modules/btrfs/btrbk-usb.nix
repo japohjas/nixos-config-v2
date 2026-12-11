@@ -94,6 +94,7 @@ in
     serviceConfig = {
       AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
       ReadWritePaths = [ "/mnt/backup-usb" ];
+      PermissionsStartOnly = true;
     };
     preStart = ''
       mkdir -p /mnt/backup-usb/${hostname}
