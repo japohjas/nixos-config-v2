@@ -1,6 +1,21 @@
 { config, pkgs, username, ... }:
 
 {
+  boot.supportedFilesystems = [ "btrfs" ];
+
+  # Eksplisiittiset Btrfs-optimoinnit kaikille alivolyymeille
+  fileSystems = {
+    "/".options = [ "subvol=@root" "compress=zstd:1" "noatime" "discard=async" ];
+    "/home".options = [ "subvol=@home" "compress=zstd:1" "noatime" "discard=async" ];
+    "/nix".options = [ "subvol=@nix" "compress=zstd:1" "noatime" "discard=async" ];
+    "/var/log" = {
+      options = [ "subvol=@var_log" "compress=zstd:1" "noatime" "discard=async" ];
+      neededForBoot = true;
+    };
+    "/snapshots".options = [ "subvol=@snapshots" "compress=zstd:1" "noatime" "discard=async" ];
+    "/btr_pool".options = [ "subvolid=5" "compress=zstd:1" "noatime" "discard=async" ];
+  };
+
   # Automaattiset kansiorakenteet, nocow-asetukset ja hiekkalaatikon oikeudet
   # Tvheadend määritykset ovat jo valmiiksi tvheadend.nix tiedostossa
   systemd.tmpfiles.rules = [
@@ -15,19 +30,15 @@
     "v /home/${username}/.local/share/digikam 0775 ${username} users - -"
     "h /home/${username}/.local/share/digikam - - - - +C"
 
-    # Video Downloader (Alavolyymi + NOCOW-varmistus + Flatpak-oikeus)
+    # Video Downloader (Alavolyymi + NOCOW-varmistus) - tänne VideoDownloaderin lataukset
     # 1. Luodaan btrfs-alavolyymi automaattisesti, jos sitä ei vielä ole
     "v /home/${username}/Lataukset/VideoDownloader 0775 ${username} users - -"
 
     # 2. Asetetaan +C (nocow) -attribuutti
     "h /home/${username}/Lataukset/VideoDownloader - - - - +C"
-
-    # 3. Annetaan Video Downloader Flatpakille oikeus KÄYTTÄÄ TÄSMÄLLEEN kyseistä kansiota
-    # "f /var/lib/flatpak/overrides/com.github.unrud.VideoDownloader 0644 root root - [Context]\nfilesystems=/home/${username}/Lataukset/VideoDownloader;"
-    # VideoDownloader asennetaan home managerin kautta
   ];
 
-    # --- BTRFS AUTOMAATTINEN YLLÄPITO ---
+    # BTRFS AUTOMAATTINEN YLLÄPITO ---
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";
@@ -36,5 +47,16 @@
     fileSystems = [ "/" ];
   };
   
+  # Disk trim (SSD) -automaattinen ajo + discard=async filesystem-asetuksissa
   services.fstrim.enable = true;
+
+  # Siivousautomaatio
+  nix.settings.auto-optimise-store = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly"; # Ajetaan kerran viikossa
+    persistent = true;
+    options = "--delete-older-than 7d";
+    randomizedDelaySec = "30min";
+  };
 }

@@ -8,48 +8,54 @@
 ├── flake.nix
 ├── flake.lock
 ├── hosts/                             # LAITEKOHTAISET asetukset
-│   └── nuc8i5/
-│   │   ├── configuration.nix          # Järjestelmäasetukset
+│   ├── acer-v3/
+│   │   ├── configuration.nix          # Imports, asennusajankohta
+|   |   ├── btrfs-boot-uefi.nix        # bootloader, hostname, lokaalit, selaimet, psd, ohjelmat
 │   │   └── hardware-configuration.nix # Hw-configuration
 │   │
-│   └── toshiba-l300/
-│       ├── configuration.nix          # Järjestelmäasetukset
-│       └── hardware-configuration.nix # Hw-configuration (swapfile) + erillinen zram-tmp.nix
+│   ├── nuc8i5/
+│   |   ├── configuration.nix          # Imports, asennusajankohta
+│   |   ├── backup.nix                 # nuc8i5 sisäinen 2. ssd
+|   |   ├── btrfs-boot-uefi.nix        # bootloader, hostname, lokaalit, selaimet, psd, ohjelmat
+│   |   └── hardware-configuration.nix # Hw-configuration
+|   |
+│   └── um790pro
+│       ├── configuration.nix          # Imports, asennusajankohta
+|       ├── btrfs-boot-uefi.nix        # bootloader, hostname, lokaalit, selaimet, psd, ohjelmat
+│       └── hardware-configuration.nix # Hw-configuration
 │
 ├── modules/                           # UUDELLEENKÄYTETTÄVÄT moduulit
 │   ├── system/
 │   │   ├── plasma-desktop.nix         # Plasma työpöytä
-│   │   ├── backup-ext4.nix            # ssd kovalevy varmuuskopiointiin    
+│   │   ├── backup-ext4.nix            # ssd kovalevy varmuuskopiointiin, ei käytössä    
 │   │   ├── cosmic-desktop.nix         # Cosmic työpöytä
 |   |   ├── fonts.nix                  # fontteja + emojit
-│   │   ├── garbage-collection.nix     # Siivousautomaatio
-│   │   ├── intel-nuc8i5.nix           # nuc8i5beh näytönohjainajuri
+│   │   ├── intel-nuc8i5.nix           # nuc8i5beh näytönohjainajuri, ei käytössä
 │   │   ├── pctv-firmware.nix          # Hauppauge PCTV - ajuri
 │   │   ├── zram-tmp.nix               # zram + /tmp RAM-muistiin
 │   │   └── tvheadend.nix              # podman + tvheadend, ext4
 |   |
 │   ├── btrfs/
-|   |   ├── btrbk-v2.nix               # Varmuuskopiointi, btrfs
-|   |   ├── btrbk-ohje-v2.md           # Ohje 
-|   |   ├── btrfs.nix                  # Alavolyymit + NOCOW, digikam, Video Downloader (flatpak), btrfs automaattinen ylläpito
+|   |   ├── btrbk-paikallinen.nix      # Varmuuskopiointi, btrfs @snapshots
+|   |   ├── btrbk-usb-kayttohje.md     # Manuaali
+|   |   ├── btrfs.nix                  # Alivolyymit, NOCOW, digikam, btrfs automaattinen ylläpito, siivous automaatio
 |   |   └── tvheadend-btrfs.nix        # btrfs optimoitu podman + tvheadend 
 |   |
 │   └── home/                         # YHTEISET Home-Manager-moduulit
-│      ├── chrome.nix
-│      ├── chromium.nix
-|      ├── firefox.nix
-│      ├── gimp.nix
-│      ├── git.nix
-|      ├── mpv.fast.nix
-|      ├── mpv.nix
-|      ├── vivaldi.nix
-|      ├── vscode.nix
-│      └── yt-dlp.nix
+│      ├── gimp.nix                   # Valokuvaus
+│      ├── git.nix                    #
+|      ├── mpv.fast.nix               # mpv config, ei käytössä
+|      ├── mpv-acer-v3.nix            # ei käytössä  
+|      ├── mpv-plasma.nix             # mpv config  
+|      ├── vscode.nix                 #  
+│      └── yt-dlp.nix                 # ei käytössä  
 │
 └── users/                            # KÄYTTÄJÄKOHTAISET profiilit
+    ├── helmi/
+    │   └── home.nix                  # käyttäjäkohtaiset sovellukset
     ├── jari/
-    │   └── home.nix
-    └── helmi/
-        └── home.nix
+    |   └── home.nix
+    └── paivi/
+        └── home.nix    
     
 ```

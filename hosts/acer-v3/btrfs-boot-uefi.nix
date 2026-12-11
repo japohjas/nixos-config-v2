@@ -13,21 +13,6 @@
     };
   };
 
-  boot.supportedFilesystems = [ "btrfs" ];
-
-  # Eksplisiittiset Btrfs-liitosasetukset kaikille alivolyymeille
-  fileSystems = {
-    "/".options = [ "subvol=@root" "compress=zstd:1" "noatime" "discard=async" ];
-    "/home".options = [ "subvol=@home" "compress=zstd:1" "noatime" "discard=async" ];
-    "/nix".options = [ "subvol=@nix" "compress=zstd:1" "noatime" "discard=async" ];
-    "/var/log" = {
-      options = [ "subvol=@var_log" "compress=zstd:1" "noatime" "discard=async" ];
-      neededForBoot = true;
-    };
-    "/snapshots".options = [ "subvol=@snapshots" "compress=zstd:1" "noatime" "discard=async" ];
-    "/btr_pool".options = [ "subvolid=5" "compress=zstd:1" "noatime" "discard=async" ];
-  };
-
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     LIBVA_DRIVER_NAME = "i965";
