@@ -43,6 +43,11 @@
       options = [ "subvol=@var_log" ];
     };
 
+  fileSystems."/btr_pool" =
+    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+      fsType = "btrfs";
+    };
+
   fileSystems."/snapshots" =
     { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
       fsType = "btrfs";

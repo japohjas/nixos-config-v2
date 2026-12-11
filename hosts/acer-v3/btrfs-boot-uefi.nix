@@ -25,6 +25,7 @@
       neededForBoot = true;
     };
     "/snapshots".options = [ "subvol=@snapshots" "compress=zstd:1" "noatime" "discard=async" ];
+    "/btr_pool".options = [ "subvolid=5" "compress=zstd:1" "noatime" "discard=async" ];
   };
 
   environment.sessionVariables = {
