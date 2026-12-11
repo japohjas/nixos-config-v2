@@ -5,8 +5,20 @@ let
     set -e
     echo "Tarkistetaan USB-varmuuskopiolevyä (/mnt/backup-usb)..."
 
-    # Kysytään sudo-oikeudet heti alussa
+    # Kysytään sudo-oikeudet heti alussa ja pidetään istunto hengissä ajon ajan
     sudo -v
+    while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+    SUDO_PID=$!
+
+    LOG_PID=""
+    cleanup() {
+      kill $LOG_PID 2>/dev/null || true
+      kill $SUDO_PID 2>/dev/null || true
+    }
+    trap cleanup EXIT
+
+    # Nollataan mahdollinen aiempi automount-virhetila ennen liitoksen tarkistusta
+    sudo systemctl restart 'mnt-backup\x2dusb.automount' 2>/dev/null || true
 
     # Herätetään systemd.automount ja tarkistetaan että levy on liitetty
     if ! ls /mnt/backup-usb >/dev/null 2>&1 || ! ${pkgs.util-linux}/bin/mountpoint -q /mnt/backup-usb; then
@@ -20,23 +32,24 @@ let
     # Näytetään btrbk-ohjelman tulosteet reaaliajassa
     journalctl _SYSTEMD_UNIT=btrbk-usb-varmuuskopio.service SYSLOG_IDENTIFIER=btrbk -o cat -n 0 -f &
     LOG_PID=$!
-    trap "kill $LOG_PID 2>/dev/null || true" EXIT
 
     if sudo systemctl start btrbk-usb-varmuuskopio.service; then
       echo "Synkronoidaan levy..."
       sync
 
-      # Yritetään irrottaa levy ilman salasanakyselyä (-n).
-      # Jos sudo on vanhentunut (esim. yli 30 min kestäneen ensimmäisen ajon jälkeen),
-      # systemd.automount irrottaa levyn automaattisesti 120 sekunnin kuluttua.
-      if sudo -n umount /mnt/backup-usb 2>/dev/null; then
-        echo "Varmuuskopiointi valmis! Voit nyt irrottaa USB-levyn turvallisesti."
+      # Irrotetaan levy siististi. Jos kansio on auki esim. Dolphinissa ("target is busy"),
+      # ei kaaduta virheeseen vaan ilmoitetaan asiasta selkeästi.
+      if sudo umount /mnt/backup-usb 2>/dev/null; then
+        echo ""
+        echo "✅ Varmuuskopiointi valmis ja levy irrotettu! Voit nyt irrottaa USB-johdon turvallisesti."
       else
-        echo "Varmuuskopiointi valmis! Sudo-istunto ehti vanhentua pitkän ajon aikana."
-        echo "Odota 2 minuuttia (automount irrottaa levyn automaattisesti) tai aja: sudo umount /mnt/backup-usb"
+        echo ""
+        echo "✅ Varmuuskopiointi valmis! Levy on yhä käytössä (esim. auki Dolphinissa)."
+        echo "Sulje kansio (automount irrottaa levyn 2 min kuluttua) tai klikkaa Dolphinin 'Irrota'-kuvaketta."
       fi
     else
-      echo "VIRHE: Varmuuskopiointi epäonnistui!"
+      echo ""
+      echo "❌ Varmuuskopiointi epäonnistui! Tarkista loki: journalctl -u btrbk-usb-varmuuskopio.service -n 30"
       exit 1
     fi
   '';
@@ -50,7 +63,8 @@ in
     what = "/dev/disk/by-uuid/${diskuuid}";
     where = "/mnt/backup-usb";
     type = "btrfs";
-    options = "compress=zstd:1,noatime,nofail";
+    # x-gvfs-show tuo levyn näkyviin Dolphinin laitelistaukseen
+    options = "compress=zstd:1,noatime,discard=async,nofail,x-gvfs-show";
   }];
 
   systemd.automounts = lib.mkIf (diskuuid != "") [{
@@ -79,7 +93,12 @@ in
   systemd.services."btrbk-usb-varmuuskopio" = lib.mkIf (diskuuid != "") {
     serviceConfig = {
       AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
+      ReadWritePaths = [ "/mnt/backup-usb" ];
     };
+    preStart = ''
+      mkdir -p /mnt/backup-usb/${hostname}
+      chown btrbk:btrbk /mnt/backup-usb/${hostname}
+    '';
   };
 
   environment.systemPackages = lib.mkIf (diskuuid != "") [ usbBackupScript ];
