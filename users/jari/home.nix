@@ -10,6 +10,8 @@
     # papers                  # GNOME:n dokumenttikatselin (PDF)
     htop                    # Järjestelmämonitori terminaalissa
     fastfetch               # Järjestelmätietojen haku
+    uhubctl                 # USB-keskitin virranhallinta
+    usbutils                # USB-liitännäisten hallinta
 
     # Cosmic Desktop -kokeilut (unstable)
     # cosmic-viewer           # Yksinkertainen kuvakatselin
