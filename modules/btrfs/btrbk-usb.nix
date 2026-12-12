@@ -12,6 +12,7 @@ let
 
     LOG_PID=""
     cleanup() {
+      sleep 0.2
       kill $LOG_PID 2>/dev/null || true
       kill $SUDO_PID 2>/dev/null || true
     }
@@ -55,52 +56,61 @@ let
   '';
 in
 {
-  systemd.tmpfiles.rules = lib.mkIf (diskuuid != "") [
-    "d /mnt/backup-usb 0755 root root -"
-  ];
+  config = lib.mkIf (diskuuid != "") {
+    systemd.tmpfiles.rules = [
+      "d /mnt/backup-usb 0755 root root -"
+    ];
 
-  systemd.mounts = lib.mkIf (diskuuid != "") [{
-    what = "/dev/disk/by-uuid/${diskuuid}";
-    where = "/mnt/backup-usb";
-    type = "btrfs";
-    # x-gvfs-show tuo levyn näkyviin Dolphinin laitelistaukseen
-    options = "compress=zstd:1,noatime,discard=async,nofail,x-gvfs-show";
-  }];
+    systemd.mounts = [{
+      what = "/dev/disk/by-uuid/${diskuuid}";
+      where = "/mnt/backup-usb";
+      type = "btrfs";
+      # x-gvfs-show tuo levyn näkyviin Dolphinin laitelistaukseen
+      options = "compress=zstd:1,noatime,discard=async,nofail,x-gvfs-show";
+    }];
 
-  systemd.automounts = lib.mkIf (diskuuid != "") [{
-    where = "/mnt/backup-usb";
-    wantedBy = [ "multi-user.target" ];
-    automountConfig.TimeoutIdleSec = "120s";
-  }];
+    systemd.automounts = [{
+      where = "/mnt/backup-usb";
+      wantedBy = [ "multi-user.target" ];
+      automountConfig.TimeoutIdleSec = "120s";
+    }];
 
-  services.btrbk.instances."usb-varmuuskopio" = lib.mkIf (diskuuid != "") {
-    onCalendar = null; # Ajetaan vain käsin usb-backup-komennolla
-    settings = {
-      timestamp_format = "long";
-      snapshot_preserve_min = "2d";
-      # Sama säilytys kuin paikallisissa snapshoteissa, jotta tämä ajo ei siivoa viikkosnapshotteja pois
-      snapshot_preserve = "7d 12w";
-      target_preserve_min = "no";
-      target_preserve = "14d 12w 12m";
-      volume."/btr_pool" = {
-        subvolume = "@home";
-        snapshot_dir = "@snapshots";
-        target = "/mnt/backup-usb/${hostname}";
+    services.btrbk.instances."usb-varmuuskopio" = {
+      onCalendar = null; # Ajetaan vain käsin usb-backup-komennolla
+      settings = {
+        timestamp_format = "long";
+        lockfile = "/run/btrbk/btrbk.lock";
+        # Luo uuden paikallisen snapshotin joka kerta kun ajat usb-backup, ja lähettää sen USB-levylle.
+        snapshot_create = "always";
+        snapshot_preserve_min = "2d";
+        # Sama säilytys kuin paikallisissa snapshoteissa, jotta tämä ajo ei siivoa viikkosnapshotteja pois
+        snapshot_preserve = "7d 12w";
+        target_preserve_min = "no";
+        target_preserve = "14d 12w 12m";
+        volume."/btr_pool" = {
+          subvolume = "@home";
+          snapshot_dir = "@snapshots";
+          target = "/mnt/backup-usb/${hostname}";
+        };
       };
     };
-  };
 
-  systemd.services."btrbk-usb-varmuuskopio" = lib.mkIf (diskuuid != "") {
-    serviceConfig = {
-      AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
-      ReadWritePaths = [ "/mnt/backup-usb" ];
-      PermissionsStartOnly = true;
+    systemd.services."btrbk-usb-varmuuskopio" = {
+      serviceConfig = {
+        AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
+        RuntimeDirectory = "btrbk";
+        RuntimeDirectoryPreserve = "yes";
+        ReadWritePaths = [
+          "/mnt/backup-usb"
+          "/btr_pool/@snapshots"
+        ];
+        ExecStartPre = [
+          "+${pkgs.coreutils}/bin/mkdir -p /mnt/backup-usb/${hostname}"
+          "+${pkgs.coreutils}/bin/chown btrbk:btrbk /mnt/backup-usb/${hostname}"
+        ];
+      };
     };
-    preStart = ''
-      mkdir -p /mnt/backup-usb/${hostname}
-      chown btrbk:btrbk /mnt/backup-usb/${hostname}
-    '';
-  };
 
-  environment.systemPackages = lib.mkIf (diskuuid != "") [ usbBackupScript ];
+    environment.systemPackages = [ usbBackupScript ];
+  };
 }
