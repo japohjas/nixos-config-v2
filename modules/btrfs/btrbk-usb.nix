@@ -88,9 +88,10 @@ in
         target_preserve_min = "no";
         target_preserve = "14d 12w 12m";
         volume."/btr_pool" = {
-          subvolume = "@home";
           snapshot_dir = "@snapshots";
-          target = "/mnt/backup-usb/${hostname}";
+          subvolume."@home" = {
+            target."/mnt/backup-usb/${hostname}" = {};
+          };
         };
       };
     };
