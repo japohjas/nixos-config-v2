@@ -56,11 +56,14 @@ let
   '';
 in
 {
+  # Koko moduuli aktivoituu vain, jos koneelle on määritelty diskuuid
   config = lib.mkIf (diskuuid != "") {
+    # Luodaan liitospisteen juurikansio
     systemd.tmpfiles.rules = [
       "d /mnt/backup-usb 0755 root root -"
     ];
 
+    # USB-levyn liitosasetukset (zstd-pakkaus, TRIM-tuki, ei estä käynnistystä jos levy irti)
     systemd.mounts = [{
       what = "/dev/disk/by-uuid/${diskuuid}";
       where = "/mnt/backup-usb";
@@ -69,6 +72,7 @@ in
       options = "compress=zstd:1,noatime,discard=async,nofail,x-gvfs-show";
     }];
 
+    # Automaattinen liitos käytettäessä ja irrotus 2 minuutin käyttämättömyyden jälkeen
     systemd.automounts = [{
       where = "/mnt/backup-usb";
       wantedBy = [ "multi-user.target" ];
@@ -79,16 +83,19 @@ in
       onCalendar = null; # Ajetaan vain käsin usb-backup-komennolla
       settings = {
         timestamp_format = "long";
+        # Jaettu lukitustiedosto paikallisten snapshotien kanssa rinnakkaisajojen estämiseksi
         lockfile = "/run/btrbk/btrbk.lock";
-        # Luo uuden paikallisen snapshotin joka kerta kun ajat usb-backup, ja lähettää sen USB-levylle.
+        # Luo uuden paikallisen snapshotin joka kerta kun ajat usb-backup, ja lähettää sen USB-levylle
         snapshot_create = "always";
         snapshot_preserve_min = "2d";
         # Sama säilytys kuin paikallisissa snapshoteissa, jotta tämä ajo ei siivoa viikkosnapshotteja pois
         snapshot_preserve = "7d 12w";
-        target_preserve_min = "2d";       # varmuuskopiolevyn säilytysraja (2 päivää), arvolla "no" yksi kopio/päivä
-        target_preserve = "14d 12w 12m";  # säilytysmatriisi USB-levyllä (14 päivää, 12 viikkoa, 12 kuukautta)
+        # Varmistaa, että myös saman päivän sisällä tehdyt manuaaliset ajot lähetetään USB-levylle
+        target_preserve_min = "2d";
+        target_preserve = "14d 12w 12m";
         volume."/btr_pool" = {
           snapshot_dir = "@snapshots";
+          # Target on määriteltävä alilohkona subvolume-määrityksen sisällä, jotta NixOS luo oikean conf-rakenteen
           subvolume."@home" = {
             target."/mnt/backup-usb/${hostname}" = {};
           };
@@ -98,13 +105,17 @@ in
 
     systemd.services."btrbk-usb-varmuuskopio" = {
       serviceConfig = {
+        # Antaa btrbk-käyttäjälle oikeuden lukea kaikkien käyttäjien yksityiset tiedostot (esim. ~/.ssh)
         AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
+        # Luo /run/btrbk-kansion btrbk-käyttäjälle ja säilyttää sen palveluiden välillä
         RuntimeDirectory = "btrbk";
         RuntimeDirectoryPreserve = "yes";
+        # Sallii kirjoituksen ProtectSystem=strict -hiekkalaatikosta huolimatta
         ReadWritePaths = [
           "/mnt/backup-usb"
           "/btr_pool/@snapshots"
         ];
+        # Luo konekohtaisen alikansion USB-levylle root-oikeuksilla (+-etuliite) ennen ajoa
         ExecStartPre = [
           "+${pkgs.coreutils}/bin/mkdir -p /mnt/backup-usb/${hostname}"
           "+${pkgs.coreutils}/bin/chown btrbk:btrbk /mnt/backup-usb/${hostname}"
@@ -115,3 +126,22 @@ in
     environment.systemPackages = [ usbBackupScript ];
   };
 }
+
+# ==============================================================================
+# YLLÄPITO- JA VIANETSINTÄKOMENNOT
+# ==============================================================================
+#
+# 1. Varmuuskopion ajo (kytke USB-levy kiinni ja aja):
+#    usb-backup
+#
+# 2. Generoidun btrbk-konfiguraation tarkistus:
+#    cat /etc/btrbk/usb-varmuuskopio.conf
+#
+# 3. Kuivaharjoittelu (herätä ensin automount komennolla ls /mnt/backup-usb):
+#    ls /mnt/backup-usb && sudo -u btrbk btrbk -c /etc/btrbk/usb-varmuuskopio.conf -v dryrun
+#
+# 4. Palvelun lokien tarkastelu:
+#    sudo journalctl -u btrbk-usb-varmuuskopio.service -n 50 --no-pager
+#
+# 5. USB-levyllä olevien tilannevedosten listaus:
+#    ls /mnt/backup-usb && sudo btrfs subvolume list /mnt/backup-usb
