@@ -85,8 +85,8 @@ in
         snapshot_preserve_min = "2d";
         # Sama säilytys kuin paikallisissa snapshoteissa, jotta tämä ajo ei siivoa viikkosnapshotteja pois
         snapshot_preserve = "7d 12w";
-        target_preserve_min = "no";
-        target_preserve = "14d 12w 12m";
+        target_preserve_min = "2d";       # varmuuskopiolevyn säilytysraja (2 päivää), arvolla "no" yksi kopio/päivä
+        target_preserve = "14d 12w 12m";  # säilytysmatriisi USB-levyllä (14 päivää, 12 viikkoa, 12 kuukautta)
         volume."/btr_pool" = {
           snapshot_dir = "@snapshots";
           subvolume."@home" = {
