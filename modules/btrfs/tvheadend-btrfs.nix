@@ -58,9 +58,14 @@
         # kun DVB-viritin havaitaan järjestelmässä.
         autoStart = false;
 
+        # ports = [
+        #   "9981:9981" # Web-käyttöliittymä
+        #   "9982:9982" # HTSP-striimaus
+        # ];
+
         ports = [
-          "9981:9981" # Web-käyttöliittymä
-          "9982:9982" # HTSP-striimaus
+          "127.0.0.1:9981:9981" # Web-käyttöliittymä vain paikallisesti + kohta 5. kommentoitu pois
+          "127.0.0.1:9982:9982" # HTSP-striimaus vain paikallisesti
         ];
 
         volumes = [
@@ -112,10 +117,10 @@
   };
 
   # 5. Palomuurin avaukset
-  networking.firewall = {
-    allowedTCPPorts = [ 9981 9982 ];
-    allowedUDPPorts = [ 9982 ];
-  };
+  # networking.firewall = {
+  #   allowedTCPPorts = [ 9981 9982 ];
+  #   allowedUDPPorts = [ 9982 ];
+  # };
 
   # 6. Live TV -pikakuvake työpöytävalikkoon
   environment.systemPackages = [
