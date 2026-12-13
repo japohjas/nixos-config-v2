@@ -57,7 +57,7 @@
         sudo nixos-rebuild switch --flake .#nuc8i5 && \
         git commit -m "Viikkopaivitys $(date +%Y-%m-%d)" && \
         flatpak update -y && \
-        flatpak uninstall --unused && \
+        flatpak uninstall --unused --delete-data -y && \
         echo "Päivitys suoritettu"
       }
     '';

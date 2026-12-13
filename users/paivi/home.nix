@@ -50,7 +50,7 @@
     bashrcExtra = ''
       # Päivitysfunktio
       nix-update() {
-        sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5 && \
+        sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5 --refresh && \
         echo "" && \
         flatpak update -y && \
         flatpak uninstall --unused --delete-data -y && \
