@@ -99,8 +99,6 @@
     resyncTimer = "1h";
   };
 
-  # LAITEOHJELMISTOPÄIVITYKSET
-  services.fwupd.enable = true;
   services.flatpak.enable = true;
   # services.power-profiles-daemon.enable = true;
 

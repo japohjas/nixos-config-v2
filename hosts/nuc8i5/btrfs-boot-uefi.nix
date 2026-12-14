@@ -93,7 +93,6 @@
     resyncTimer = "1h";
   };
 
-  services.fwupd.enable = true;
   services.flatpak.enable = true;
 
   # Salli epävapaat paketit (tarvitaan mm. Vivaldille ja Widevinelle) ja Flakes-ominaisuus

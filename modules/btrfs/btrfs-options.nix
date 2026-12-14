@@ -59,4 +59,13 @@
     options = "--delete-older-than 7d";
     randomizedDelaySec = "30min";
   };
+
+  # fwupd on Linuxin taustapalvelu, joka hallinnoi laitteiston (kuten BIOSin/UEFIn, telakoiden, SSD-levyjen tai oheislaitteiden) 
+  # laiteohjelmistopäivityksiä (LVFS-palvelun kautta).
+  services.fwupd.enable = true;
+  systemd.timers.fwupd-refresh = {
+    timerConfig = {
+    OnCalendar = [ "" "weekly" ];
+    };
+  };
 }

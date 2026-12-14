@@ -89,7 +89,6 @@
     resyncTimer = "1h";
   };
 
-  services.fwupd.enable = true;
   services.flatpak.enable = true;
   
   nixpkgs.config.allowUnfree = true;
