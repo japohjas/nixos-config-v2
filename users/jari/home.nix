@@ -48,17 +48,30 @@
       # Git-pikakomento
       # g = "git";
     };
-        bashrcExtra = ''
-      # Viikoittainen päivitysfunktio
+
+    bashrcExtra = ''
+      # Päivitysfunktio
       nix-update() {
-        cd ~/nixos-config-v2 && \
-        nix flake update && \
-        git add flake.lock && \
-        sudo nixos-rebuild switch --flake .#nuc8i5 && \
-        git commit -m "Viikkopaivitys $(date +%Y-%m-%d)" && \
-        flatpak update -y && \
-        flatpak uninstall --unused --delete-data -y && \
-        echo "Päivitys suoritettu"
+        local FLAKE_DIR="$HOME/nixos-config-v2"
+        (
+          cd "$FLAKE_DIR" || exit 1
+          nix flake update
+          git add flake.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update flake.lock"
+            git push
+          fi
+        ) && sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#acer-v3 --refresh && {
+          echo ""
+          flatpak update -y
+          flatpak uninstall --unused --delete-data -y
+          echo ""
+          fwupdmgr refresh --force
+          fwupdmgr get-updates
+          fwupdmgr update -y --no-reboot-check
+          echo ""
+          echo "Päivitys suoritettu, käynnistä tietokone uudelleen"
+        }
       }
     '';
   };
