@@ -62,12 +62,13 @@
         # nix.settings.tarball-ttl = 60; # tarkistaa GitHubista uusimman version, jos edellisestä hausta on kulunut yli 60 sekuntia
 
         sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#acer-v3 --refresh && {
-          fwupdmgr refresh --force
-          fwupdmgr get-updates
-          fwupdmgr update
           echo ""
           flatpak update -y
           flatpak uninstall --unused --delete-data -y
+          echo ""
+          fwupdmgr refresh --force
+          fwupdmgr get-updates
+          fwupdmgr update -y --no-reboot-check
           echo ""
           echo "Päivitys suoritettu, käynnistä tietokone uudelleen"
         }
