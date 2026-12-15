@@ -103,6 +103,7 @@
     libva-utils
     intel-gpu-tools
     kdePackages.kalk
+    kdePackages.partitionmanager
     sbctl
     e2fsprogs
     (chromium.override {

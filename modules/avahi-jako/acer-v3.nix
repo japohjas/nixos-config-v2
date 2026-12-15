@@ -1,0 +1,96 @@
+{ config, pkgs, ... }:
+
+{
+  # 1. Avahi (mDNS)
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
+  # 2. Sisäinen Samsung SSD 1 Tt (btrfs) varmuuskopioille
+  fileSystems."/mnt/backup" = {
+    device = "/dev/disk/by-uuid/925bd2ce-a873-4fa3-b056-4abd4d913f65";
+    fsType = "btrfs";
+    options = [
+      "defaults"
+      "nofail"
+      "noatime"
+      "discard=async"
+      "compress=zstd:1"
+      "x-mount.mkdir"
+      "x-systemd.device-timeout=5"
+      "x-gvfs-show"
+    ];
+  };
+
+  # 3. SSH-palvelin
+  services.openssh = {
+    enable = true;
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+    };
+  };
+
+  environment.systemPackages = with pkgs; [ btrbk btrfs-progs ];
+
+  # 4. Rajattu käyttäjä btrbk-vastaanotolle
+  users.users.btrbk = {
+    isSystemUser = true;
+    group = "btrbk";
+    shell = pkgs.bash;
+    openssh.authorizedKeys.keys = [
+      # Liitä tähän Koneen 1 /root/.ssh/id_ed25519.pub sisältö:
+      "ssh-ed25519 AAAA... root@kone1"
+    ];
+  };
+  users.groups.btrbk = {};
+
+  # Salli btrbk-käyttäjän ajaa btrfs-komentoja ilman salasanaa
+  security.sudo.extraRules = [{
+    users = [ "btrbk" ];
+    commands = [{
+      command = "${pkgs.btrfs-progs}/bin/btrfs";
+      options = [ "NOPASSWD" ];
+    }];
+  }];
+
+  # 5. Palvelu, joka päivittää suhteellisen symlinkin uusimpaan @home-snapshotiin
+  systemd.services.paivita-kuvalinkki = {
+    description = "Paivita symlink uusimpaan btrbk @home-kansioon";
+    serviceConfig = {
+      Type = "oneshot";
+      WorkingDirectory = "/mnt/backup/um790pro-home";
+      ExecStart = pkgs.writeShellScript "update-photo-link" ''
+        UUSIN=$(ls -1dt @home.* 2>/dev/null | head -n 1)
+        if [ -n "$UUSIN" ]; then
+          ln -sfn "$UUSIN" uusin
+        fi
+      '';
+    };
+  };
+
+  # 6. Ajastin, joka pitää linkin ajan tasalla (15 min välein)
+  systemd.timers.paivita-kuvalinkki = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*:0/15";
+      Persistent = true;
+    };
+  };
+
+  # 7. NFS-palvelin, joka jakaa btrbk-kohdekansion vain luku -tilassa (ro)
+  services.nfs.server = {
+    enable = true;
+    exports = ''
+      /mnt/backup/um790pro-home *(ro,sync,no_subtree_check,crossmnt)
+    '';
+  };
+
+  networking.firewall.allowedTCPPorts = [ 22 2049 ];
+}
+
+# Kone 1 = um790pro
+# Kone 2 = acer-v3
+# Kone 3 = nuc8i5
