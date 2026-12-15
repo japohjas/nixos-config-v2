@@ -14,42 +14,42 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+    { device = "/dev/disk/by-uuid/97a073a3-03e2-4b7d-94e1-e329b0f9dc86";
       fsType = "btrfs";
       options = [ "subvol=@root" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/F3F5-CE1D";
+    { device = "/dev/disk/by-uuid/1231-B5AC";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+    { device = "/dev/disk/by-uuid/97a073a3-03e2-4b7d-94e1-e329b0f9dc86";
       fsType = "btrfs";
       options = [ "subvol=@home" ];
     };
 
   fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+    { device = "/dev/disk/by-uuid/97a073a3-03e2-4b7d-94e1-e329b0f9dc86";
       fsType = "btrfs";
       options = [ "subvol=@nix" ];
     };
 
   fileSystems."/var/log" =
-    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+    { device = "/dev/disk/by-uuid/97a073a3-03e2-4b7d-94e1-e329b0f9dc86";
       fsType = "btrfs";
       options = [ "subvol=@var_log" ];
     };
 
   fileSystems."/btr_pool" =
-    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+    { device = "/dev/disk/by-uuid/97a073a3-03e2-4b7d-94e1-e329b0f9dc86";
       fsType = "btrfs";
     };
 
   fileSystems."/snapshots" =
-    { device = "/dev/disk/by-uuid/bdfeb06a-7b63-42c1-af89-ce308e1190fd";
+    { device = "/dev/disk/by-uuid/97a073a3-03e2-4b7d-94e1-e329b0f9dc86";
       fsType = "btrfs";
       options = [ "subvol=@snapshots" ];
     };
