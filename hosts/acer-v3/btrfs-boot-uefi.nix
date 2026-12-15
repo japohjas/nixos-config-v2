@@ -103,7 +103,8 @@
     libva-utils
     intel-gpu-tools
     kdePackages.kalk
-    kdePackages.partitionmanager
+    # kdePackages.partitionmanager, ei toimi acer-v3 ?
+    gnome-disk-utility
     sbctl
     e2fsprogs
     (chromium.override {
@@ -122,13 +123,4 @@
       ];
     })
   ];
-
-  # programs.partition-manager = {
-  #   enable = true;
-  #   package = pkgs.kdePackages.partitionmanager;
-  # };
-
-  services.udisks2.enable = true;
-  security.polkit.enable = true;
-
 }
