@@ -11,6 +11,7 @@
     ../../modules/btrfs/tvheadend-btrfs.nix
     ../../modules/btrfs/btrbk-paikallinen.nix
     ../../modules/btrfs/btrbk-usb.nix
+    ../../modules/avahi-jako/acer-v3.nix
   ];
 
   system.stateVersion = "26.11";

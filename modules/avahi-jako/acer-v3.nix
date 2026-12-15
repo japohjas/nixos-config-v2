@@ -8,9 +8,12 @@
     openFirewall = true;
   };
 
+
+  # sdb
+  #  └─sdb1 btrfs        Varmuuskopio b26e4416-2db7-40c5-b0b8-49058ea3f175
   # 2. Sisäinen Samsung SSD 1 Tt (btrfs) varmuuskopioille
   fileSystems."/mnt/backup" = {
-    device = "/dev/disk/by-uuid/925bd2ce-a873-4fa3-b056-4abd4d913f65";
+    device = "/dev/disk/by-uuid/b26e4416-2db7-40c5-b0b8-49058ea3f175";
     fsType = "btrfs";
     options = [
       "defaults"
