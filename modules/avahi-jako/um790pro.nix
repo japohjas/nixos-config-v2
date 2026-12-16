@@ -29,7 +29,7 @@
   };
 
   # Korvaa tämä acer-v3:n julkisella isäntäavaimella (pidä yhdellä rivillä!)
-  programs.ssh.knownHosts."acer-v3.local".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPe8Ck41RRiu2+V8OPsoZbeBdQh7EoyJI+lzamOniywf";
+  programs.ssh.knownHosts."acer-v3".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPe8Ck41RRiu2+V8OPsoZbeBdQh7EoyJI+lzamOniywf";
 }
 
 # Kone 1 = um790pro

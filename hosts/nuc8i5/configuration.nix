@@ -13,6 +13,7 @@
       ../../modules/btrfs/tvheadend-btrfs.nix
       ../../modules/btrfs/btrbk-paikallinen.nix
       # ../../modules/btrfs/btrbk-usb.nix
+      ../../modules/avahi-jako/nuc8i5.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
