@@ -36,16 +36,19 @@
 
 # Varmista suora Tailscale-yhteys acer-v3:lle
 # tailscale ping acer-v3
-
+#
 # Avaa kuvakansio (herättää automaattisen NFS-liitoksen)
 # ls -la /mnt/varmuuskopiot/uusin/jari/Kuvat
-
-# Lisää kansio digiKamiin:
-#	• Avaa digiKam → Settings → Configure digiKam → Collections → Add Collection ja valitse 
-# /mnt/varmuuskopiot/uusin/jari/Kuvat.
-#	• Pidä digiKamin oma tietokanta paikallisella SSD-levyllä (joko kotikansiossa ~/.local/share/digikam/ 
-# tai halutessasi paikallisella /mnt/backup-levyllä).
-
+#
+# 
+# Näin lisäät sen digiKamiin (nuc8i5)
+#
+# 1. Avaa Asetukset → Määritä digiKam → Kokoelmat (Settings → Configure digiKam → Collections).
+# 2. Klikkaa kohdan Kokoelmat verkkojaossa (Collections on Network Shares) alta Lisää kokoelma (Add Collection).
+# 3. Valitse polku /mnt/varmuuskopiot/uusin/jari/Kuvat 
+#    ja anna kokoelmalle nimi (esim. Valokuvat).
+# 4. Varmista Tietokanta (Database) -välilehdeltä, että tietokannan sijainti osoittaa paikalliselle levylle 
+#    (esim. /home/jari/.local/share/digikam/), ei /mnt/varmuuskopiot-polkuun.
 #
 # Estä avainten vanheneminen (suositus): Käy osoitteessa Tailscale Admin Console ja klikkaa jokaisen koneen 
 #   kohdalta ... → Disable key expiry, jotta varmuuskopiointi ei katkea automaattisesti 180 päivän kuluttua.
