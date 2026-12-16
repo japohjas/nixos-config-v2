@@ -8,9 +8,6 @@
     openFirewall = true;
   };
 
-
-  # sdb
-  #  └─sdb1 btrfs        Varmuuskopio b26e4416-2db7-40c5-b0b8-49058ea3f175
   # 2. Sisäinen Samsung SSD 1 Tt (btrfs) varmuuskopioille
   fileSystems."/mnt/backup" = {
     device = "/dev/disk/by-uuid/b26e4416-2db7-40c5-b0b8-49058ea3f175";
@@ -39,29 +36,29 @@
   environment.systemPackages = with pkgs; [ btrbk btrfs-progs ];
 
   # 4. Rajattu käyttäjä btrbk-vastaanotolle
-  users.users.btrbk = {
-    isSystemUser = true;
-    group = "btrbk";
-    shell = pkgs.bash;
-    openssh.authorizedKeys.keys = [
-      # Liitä tähän Koneen 1 /root/.ssh/id_ed25519.pub sisältö:
-      "ssh-ed25519 AAAA... root@kone1"
-    ];
-  };
-  users.groups.btrbk = {};
+  users.users.btrbk.openssh.authorizedKeys.keys = [
+    # Liitä tähän um790pro-koneen /etc/btrbk/id_ed25519.pub sisältö:
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEryPrYvJcdDZaDWIhv3APP5h7xrIlUvcOXlTCx2GpBY root@um790pro"
+  ];
 
   # Salli btrbk-käyttäjän ajaa btrfs-komentoja ilman salasanaa
   security.sudo.extraRules = [{
     users = [ "btrbk" ];
-    commands = [{
-      command = "${pkgs.btrfs-progs}/bin/btrfs";
-      options = [ "NOPASSWD" ];
-    }];
+    commands = [
+      { command = "${pkgs.btrfs-progs}/bin/btrfs"; options = [ "NOPASSWD" ]; }
+      { command = "/run/current-system/sw/bin/btrfs"; options = [ "NOPASSWD" ]; }
+    ];
   }];
+
+  # Luo btrbk-kohdekansio automaattisesti oikeilla oikeuksilla
+  systemd.tmpfiles.rules = [
+    "d /mnt/backup/um790pro-home 0755 btrbk btrbk -"
+  ];
 
   # 5. Palvelu, joka päivittää suhteellisen symlinkin uusimpaan @home-snapshotiin
   systemd.services.paivita-kuvalinkki = {
     description = "Paivita symlink uusimpaan btrbk @home-kansioon";
+    unitConfig.ConditionPathExists = "/mnt/backup/um790pro-home";
     serviceConfig = {
       Type = "oneshot";
       WorkingDirectory = "/mnt/backup/um790pro-home";
@@ -87,12 +84,13 @@
   services.nfs.server = {
     enable = true;
     exports = ''
-      /mnt/backup/um790pro-home *(ro,sync,no_subtree_check,crossmnt)
+      /mnt/backup/um790pro-home *(ro,sync,no_subtree_check,crossmnt,fsid=10)
     '';
   };
 
   networking.firewall.allowedTCPPorts = [ 22 2049 ];
 }
+
 
 # Kone 1 = um790pro
 # Kone 2 = acer-v3
