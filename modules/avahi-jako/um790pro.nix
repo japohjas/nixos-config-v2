@@ -1,12 +1,11 @@
 { config, pkgs, ... }:
 
 {
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
+  # 1. Tailscale-verkko
+  services.tailscale.enable = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
+  # 2. btrbk-varmuuskopiointi acer-v3-palvelimelle
   services.btrbk.instances."home-backup" = {
     onCalendar = "daily"; # Varmuuskopioi päivittäin (tai esim. "hourly")
     settings = {
@@ -16,7 +15,6 @@
       target_preserve_min = "2d";
       target_preserve = "14d 12w 12m";
 
-      # Dedicated-avain ja sudo-taustajärjestelmä sekä paikallisesti että etänä
       ssh_identity = "/etc/btrbk/id_ed25519";
       ssh_user = "btrbk";
       backend = "btrfs-progs-sudo";
@@ -24,14 +22,14 @@
       volume."/btr_pool" = {
         snapshot_dir = "@snapshots";
         subvolume."@home" = {
-          target = "ssh://acer-v3.local/mnt/backup/um790pro-home";
+          target = "ssh://acer-v3/mnt/backup/um790pro-home";
         };
       };
     };
   };
 
   # Korvaa tämä acer-v3:n julkisella isäntäavaimella (pidä yhdellä rivillä!)
-  programs.ssh.knownHosts."acer-v3.local".publicKey = "ssh-ed25519 AAAA... ACER_V3_HOST_AVAIN";
+  programs.ssh.knownHosts."acer-v3.local".publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPe8Ck41RRiu2+V8OPsoZbeBdQh7EoyJI+lzamOniywf";
 }
 
 # Kone 1 = um790pro

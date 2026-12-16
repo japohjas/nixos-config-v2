@@ -1,14 +1,13 @@
 { config, pkgs, ... }:
 
 {
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
+  # 1. Tailscale-verkko
+  services.tailscale.enable = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
+  # 2. Automaattinen NFS-liitos Tailscalen yli
   fileSystems."/mnt/varmuuskopiot" = {
-    device = "acer-v3.local:/mnt/backup/um790pro-home";
+    device = "acer-v3:/mnt/backup/um790pro-home";
     fsType = "nfs";
     options = [
       "ro"

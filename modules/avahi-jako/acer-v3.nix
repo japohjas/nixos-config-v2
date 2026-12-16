@@ -1,12 +1,9 @@
 { config, pkgs, ... }:
 
 {
-  # 1. Avahi (mDNS)
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    openFirewall = true;
-  };
+  # 1. Tailscale-verkko (sallii SSH- ja NFS-liikenteen Tailscale-verkossa suoraan)
+  services.tailscale.enable = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   # 2. Sisäinen Samsung SSD 1 Tt (btrfs) varmuuskopioille
   fileSystems."/mnt/backup" = {
@@ -80,11 +77,11 @@
     };
   };
 
-  # 7. NFS-palvelin, joka jakaa btrbk-kohdekansion vain luku -tilassa (ro)
+  # 7. NFS-palvelin (rajattu turvallisesti Tailscale-verkon 100.64.0.0/10 IP-avaruuteen)
   services.nfs.server = {
     enable = true;
     exports = ''
-      /mnt/backup/um790pro-home *(ro,sync,no_subtree_check,crossmnt,fsid=10)
+      /mnt/backup/um790pro-home 100.64.0.0/10(ro,sync,no_subtree_check,crossmnt,fsid=10)
     '';
   };
 
