@@ -50,6 +50,7 @@
   # Luo btrbk-kohdekansio automaattisesti oikeilla oikeuksilla
   systemd.tmpfiles.rules = [
     "d /mnt/backup/um790pro-home 0755 btrbk btrbk -"
+    "z /mnt/backup 0755 root root -"
   ];
 
   # 5. Palvelu, joka päivittää suhteellisen symlinkin uusimpaan @home-snapshotiin
@@ -68,14 +69,28 @@
     };
   };
 
-  # 6. Ajastin, joka pitää linkin ajan tasalla (15 min välein)
+  # # 6. Ajastin, joka pitää linkin ajan tasalla (15 min välein)
+  # systemd.timers.paivita-kuvalinkki = {
+  #   wantedBy = [ "timers.target" ];
+  #   timerConfig = {
+  #     OnCalendar = "*:0/15";
+  #     Persistent = true;
+  #   };
+  # };
+
+  # 6. Ajastin, joka pitää linkin ajan tasalla (2 tunnin välein)
+  # 0/2:00: Ajaa palvelun parillisina tasatunteina (00:00, 02:00, 04:00 jne.)
+  # • Persistent = true: Jos acer-v3 on ollut pois päältä ajastetun hetken yli, 
+  # systemd ajaa päivityksen heti koneen käynnistyttyä.
+  # manuaali päivitys: sudo systemctl start paivita-kuvalinkki.service
   systemd.timers.paivita-kuvalinkki = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "*:0/15";
+      OnCalendar = "0/2:00";
       Persistent = true;
     };
   };
+
 
   # 7. NFS-palvelin (rajattu turvallisesti Tailscale-verkon 100.64.0.0/10 IP-avaruuteen)
   services.nfs.server = {
