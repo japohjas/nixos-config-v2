@@ -1,11 +1,8 @@
 { config, pkgs, ... }:
 
 {
-  # 1. Tailscale-verkko
-  services.tailscale.enable = true;
-  networking.firewall.trustedInterfaces = [ "tailscale0" ];
-
-  # 2. Automaattinen NFS-liitos Tailscalen yli
+  # Automaattinen NFS-liitos Tailscalen yli (vain luku -tilassa)
+  # (Huom: Tailscale- ja palomuuriasetukset tuodaan yhteisestä moduulista)
   fileSystems."/mnt/varmuuskopiot" = {
     device = "acer-v3:/mnt/backup/um790pro-home";
     fsType = "nfs";
@@ -15,7 +12,6 @@
       "_netdev"
       "noauto"
       "x-systemd.automount"
-      "x-systemd.after=network-online.target"
       "x-systemd.idle-timeout=600"
       "x-systemd.mount-timeout=10"
       "timeo=14"
@@ -23,7 +19,6 @@
     ];
   };
 }
-
 
 # Kone 1 = um790pro
 # Kone 2 = acer-v3
@@ -51,5 +46,4 @@
 #    (esim. /home/jari/.local/share/digikam/), ei /mnt/varmuuskopiot-polkuun.
 #
 # Estä avainten vanheneminen (suositus): Käy osoitteessa Tailscale Admin Console ja klikkaa jokaisen koneen 
-#   kohdalta ... → Disable key expiry, jotta varmuuskopiointi ei katkea automaattisesti 180 päivän kuluttua.
-# kone -> Machine settings -> Disable key expiry
+# kohdalta: kone -> Machine settings -> Disable key expiry, jotta varmuuskopiointi ei katkea 180 päivän kuluttua.

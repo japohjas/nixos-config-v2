@@ -2,8 +2,8 @@
 
 {
   # 1. Tailscale-verkko (sallii SSH- ja NFS-liikenteen Tailscale-verkossa suoraan)
-  services.tailscale.enable = true;
-  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+  # services.tailscale.enable = true;
+  # networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   # 2. Sisäinen Samsung SSD 1 Tt (btrfs) varmuuskopioille
   fileSystems."/mnt/backup" = {

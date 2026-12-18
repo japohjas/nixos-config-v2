@@ -2,8 +2,8 @@
 
 {
   # 1. Tailscale-verkko
-  services.tailscale.enable = true;
-  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+  # services.tailscale.enable = true;
+  # networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   # 2. btrbk-varmuuskopiointi acer-v3-palvelimelle
   services.btrbk.instances."home-backup" = {
