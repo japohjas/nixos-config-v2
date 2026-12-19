@@ -4,7 +4,7 @@
   # Automaattinen NFS-liitos Tailscalen yli (vain luku -tilassa)
   # (Huom: Tailscale- ja palomuuriasetukset tuodaan yhteisestä moduulista)
   fileSystems."/mnt/varmuuskopiot" = {
-    device = "acer-v3:/mnt/backup/um790pro-home";
+    device = "acer-v3:/srv/nfs/kuvat";
     fsType = "nfs";
     options = [
       "ro"
@@ -24,7 +24,7 @@
 # Kone 2 = acer-v3
 # Kone 3 = nuc8i5
 
-# Liitä Kone 3 (nuc8i5): Aja myös nuc8i5-koneella 
+# Liitä Kone 3 (nuc8i5): Aja myös nuc8i5-koneella
 # sudo nixos-rebuild switch --flake .#nuc8i5
 # sudo tailscale up
 # ja kirjaudu sisään, niin se ilmestyy samaan tailscale status -listaan.
@@ -33,17 +33,11 @@
 # tailscale ping acer-v3
 #
 # Avaa kuvakansio (herättää automaattisen NFS-liitoksen)
-# ls -la /mnt/varmuuskopiot/uusin/jari/Kuvat
+# ls -la /srv/nfs/kuvat
 #
-# 
+#
 # Näin lisäät sen digiKamiin (nuc8i5)
 #
-# 1. Avaa Asetukset → Määritä digiKam → Kokoelmat (Settings → Configure digiKam → Collections).
-# 2. Klikkaa kohdan Kokoelmat verkkojaossa (Collections on Network Shares) alta Lisää kokoelma (Add Collection).
-# 3. Valitse polku /mnt/varmuuskopiot/uusin/jari/Kuvat 
-#    ja anna kokoelmalle nimi (esim. Valokuvat).
-# 4. Varmista Tietokanta (Database) -välilehdeltä, että tietokannan sijainti osoittaa paikalliselle levylle 
-#    (esim. /home/jari/.local/share/digikam/), ei /mnt/varmuuskopiot-polkuun.
-#
-# Estä avainten vanheneminen (suositus): Käy osoitteessa Tailscale Admin Console ja klikkaa jokaisen koneen 
-# kohdalta: kone -> Machine settings -> Disable key expiry, jotta varmuuskopiointi ei katkea 180 päivän kuluttua.
+# 3. Päivitä polku digiKam 9.2.0:ssa:
+#	• Asetukset → Määritä digiKam → Kokoelmat → valitse kokoelma → Päivitä polku (Update Path) → valitse /mnt/varmuuskopiot.
+
