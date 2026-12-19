@@ -83,7 +83,7 @@
           "--device=/dev/dvb:/dev/dvb:rw"
           "--ipc=host"
           "--security-opt=label=disable"
-          "--stop-timeout=1"
+          "--stop-timeout=5"
         ];
       };
     };
@@ -130,7 +130,8 @@
       genericName = "Televisio";
       comment = "Katso TV-lähetyksiä Tvheadendistä MPV-soittimella";
       # exec = "mpv http://localhost:9981/playlist/channels";
-      exec = "mpv --ytdl=no --no-resume-playback --slang=fin --alang=fin --sid=1 http://localhost:9981/playlist/channels";
+      # exec = "mpv --ytdl=no --no-resume-playback --slang=fin --alang=fin --sid=1 http://localhost:9981/playlist/channels";
+      exec = "mpv --ytdl=no --no-resume-playback --slang=fin,fi,dut,nld,swe --alang=fin,fi,swe http://localhost:9981/playlist/channels";
       # Jos olet määritellyt käyttäjätunnuksen ja salasanan Tvheadendin web-käyttöliittymään:
       # exec = "mpv http://kayttaja:salasana@localhost:9981/playlist/channels";
       icon = "mpv";
