@@ -41,6 +41,8 @@
 |   |   ├── btrfs.nix                  # Alivolyymit, NOCOW, digikam, btrfs automaattinen ylläpito, siivous automaatio
 |   |   └── tvheadend-btrfs.nix        # btrfs optimoitu podman + tvheadend 
 |   |
+│   ├── avahi-jako/                   # Valokuvien jako
+|   |
 │   └── home/                         # YHTEISET Home-Manager-moduulit
 │      ├── gimp.nix                   # Valokuvaus
 │      ├── git.nix                    #
