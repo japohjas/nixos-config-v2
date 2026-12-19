@@ -51,22 +51,24 @@
     "z /mnt/backup 0755 root root -"
   ];
 
-  # 5. Palvelu, joka liittää uusimman snapshotin Kuvat-kansion suoraan NFS-jakoon
+  # 5. Palvelu, joka liittää uusimman snapshotin Kuvat-kansion ja päivittää NFS-jaon
   systemd.services.paivita-kuvalinkki = {
     description = "Liita uusimman snapshotin Kuvat-kansio NFS-jakoon";
     wantedBy = [ "multi-user.target" ];
     before = [ "nfs-server.service" ];
-    after = [ "mnt-backup.mount" ];
-    unitConfig.ConditionPathExists = "/mnt/backup/um790pro-home";
+    unitConfig = {
+      RequiresMountsFor = [ "/mnt/backup" ];
+      ConditionPathExists = "/mnt/backup/um790pro-home";
+    };
     serviceConfig = {
       Type = "oneshot";
-      RemainAfterExit = true;
       ExecStart = pkgs.writeShellScript "update-photo-bind" ''
         UUSIN=$(ls -1dt /mnt/backup/um790pro-home/@home.* 2>/dev/null | head -n 1)
         KOHDE="/srv/nfs/kuvat"
         if [ -n "$UUSIN" ] && [ -d "$UUSIN/jari/Kuvat" ]; then
           ${pkgs.util-linux}/bin/umount -l "$KOHDE" 2>/dev/null || true
           ${pkgs.util-linux}/bin/mount --bind -o ro "$UUSIN/jari/Kuvat" "$KOHDE"
+          ${pkgs.nfs-utils}/bin/exportfs -ra 2>/dev/null || true
         fi
       '';
     };
@@ -88,4 +90,7 @@
       /srv/nfs/kuvat 100.64.0.0/10(ro,sync,no_subtree_check,crossmnt,fsid=10)
     '';
   };
+
+  # 8. Estä Wi-Fi-kortin virransäästötila, jotta yhteys ei jumiudu lepotilassa
+  networking.networkmanager.wifi.powersave = false;
 }
