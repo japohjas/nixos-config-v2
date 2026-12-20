@@ -3,7 +3,10 @@
 
   inputs = {
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    # Vaihtamalla tähän (.../nixexprs.tar.zst) latauskoot pienenevät 20 %
+    # Lataus tulee suoraan NixOS-projektin omalta palvelimelta
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager = {
       # url = "github:nix-community/home-manager/master";
       url = "github:nix-community/home-manager/release-26.11";
@@ -91,8 +94,8 @@
           hardwareModules = [
             nixos-hardware.nixosModules.common-cpu-intel
             nixos-hardware.nixosModules.common-gpu-intel
-            nixos-hardware.nixosModules.common-pc-laptop
-            nixos-hardware.nixosModules.common-pc-laptop-ssd
+            # nixos-hardware.nixosModules.common-pc-laptop
+            # nixos-hardware.nixosModules.common-pc-laptop-ssd
           ];
           homeModules = [
             ./modules/home/gimp.nix
