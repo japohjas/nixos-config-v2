@@ -74,11 +74,13 @@
     };
   };
 
-  # 6. Ajastin, joka pitää liitoksen ajan tasalla (2 tunnin välein)
+  # 6. Ajastin, joka pitää liitoksen ajan tasalla (kerran päivässä klo 00.15)
+  # sudo systemctl start paivita-kuvalinkki.service, suorita päivitys heti
+  # journalctl -u paivita-kuvalinkki.service -n 20, tarkista lokit
   systemd.timers.paivita-kuvalinkki = {
     wantedBy = [ "timers.target" ];
     timerConfig = {
-      OnCalendar = "0/2:00";
+      OnCalendar = "00:15";
       Persistent = true;
     };
   };
