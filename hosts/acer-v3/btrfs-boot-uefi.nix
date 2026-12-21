@@ -120,6 +120,8 @@
       commandLineArgs = [
         "--enable-features=AcceleratedVideoEncoder"
         "--disk-cache-dir=/tmp/vivaldi-cache"
+        # "--disable-features=AllowQt" # Estää kaatumisen KDE:n teeman vaihtuessa
+        "--gtk-version=4" # pakottaa Vivaldin lukemaan teeman ja tumman/vaalean tilan GTK4-rajapinnan kautta
       ];
     })
   ];
