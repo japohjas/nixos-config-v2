@@ -100,3 +100,6 @@
   # 8. Estä Wi-Fi-kortin virransäästötila, jotta yhteys ei jumiudu lepotilassa
   networking.networkmanager.wifi.powersave = false;
 }
+
+# acer-v3-koneen NFS-jaon tarkistus:
+# ls -la /srv/nfs/kuvat

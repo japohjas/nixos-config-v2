@@ -37,8 +37,7 @@
 # tailscale ping acer-v3
 #
 # Avaa kuvakansio (herättää automaattisen NFS-liitoksen)
-# ls -la /srv/nfs/kuvat
-#
+# ls -la /mnt/varmuuskopiot
 #
 # Näin lisäät sen digiKamiin (nuc8i5)
 #
