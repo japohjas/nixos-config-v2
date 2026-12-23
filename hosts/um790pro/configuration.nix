@@ -11,7 +11,6 @@
     ../../modules/btrfs/tvheadend-btrfs.nix
     # ../../modules/btrfs/btrbk-paikallinen.nix
     # ../../modules/btrfs/btrbk-usb.nix
-    ../../modules/kotipalvelin/tailscale.nix
     ../../modules/kotipalvelin/um790pro.nix  # + snapshots
   ];
 

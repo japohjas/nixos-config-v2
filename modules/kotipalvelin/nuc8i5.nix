@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./tailscale.nix
+  ];
+  
   # Automaattinen NFS-liitos Tailscalen yli (vain luku -tilassa)
   # (Huom: Tailscale- ja palomuuriasetukset tuodaan yhteisestä moduulista)
   fileSystems."/mnt/varmuuskopiot" = {

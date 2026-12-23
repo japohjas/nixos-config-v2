@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./tailscale.nix
+  ];
+
   # 1. Sisäinen Samsung SSD 1 Tt (btrfs) varmuuskopioille
   # UUID: b26e4416-2db7-40c5-b0b8-49058ea3f175
   fileSystems."/mnt/backup" = {
