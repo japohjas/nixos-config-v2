@@ -45,17 +45,32 @@
       nix-clean = "sudo nix-env --delete-generations old --profile /nix/var/nix/profiles/system && nix-env --delete-generations old && sudo nix-store --gc && sudo nix-store --optimize";
       # Git-pikakomento
       # g = "git";
-      # nix-update = "sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5"
+      # nix-update = "sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5 --refresh"
     };
     bashrcExtra = ''
       # Päivitysfunktio
       nix-update() {
-        sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5 --refresh && \
-        echo "" && \
-        flatpak update -y && \
-        flatpak uninstall --unused --delete-data -y && \
-        echo "" && \
-        echo "Päivitys suoritettu, käynnistä tietokone uudelleen"
+        # tarball-ttl (tarball Time-To-Live) on Nixin asetus, joka määrittää kuinka monta sekuntia 
+        # Nix pitää verkosta (kuten GitHubista) ladattuja arkistopaketteja (tarball) paikallisessa 
+        # välimuistissaan ennen kuin se tarkistaa verkkopalvelimelta, onko tiedostoihin tullut muutoksia.
+        #
+        # Nixissä oletusarvo on 3600 sekuntia (1 tunti). Tästä syystä juuri GitHubiin työnnetty 
+        # (git push) muutos ei näy heti nixos-rebuild-komennolle ilman --refresh-valitsinta.
+        #
+        # Komennolla --offline, varmistaa, että käytetään vain paikallisia paketteja, eikä tarkisteta verkkopalvelimelta päivityksiä.
+        # nix.settings.tarball-ttl = 60; # tarkistaa GitHubista uusimman version, jos edellisestä hausta on kulunut yli 60 sekuntia
+
+        sudo nixos-rebuild boot --flake github:japohjas/nixos-config-v2#nuc8i5 --refresh && {
+          echo ""
+          flatpak update -y
+          flatpak uninstall --unused --delete-data -y
+          echo ""
+          fwupdmgr refresh --force
+          fwupdmgr get-updates
+          fwupdmgr update -y --no-reboot-check
+          echo ""
+          echo "Päivitys suoritettu, käynnistä tietokone uudelleen"
+        }
       }
     '';
   };
